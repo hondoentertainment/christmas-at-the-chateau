@@ -17,7 +17,7 @@ export function Invitation() {
       <article className="border border-gold/70 bg-evergreen shadow-[0_30px_80px_rgba(0,0,0,0.35)]">
         <div className="m-1.5 border border-gold/35 sm:m-2.5">
           <header className="bg-burgundy px-5 py-4 text-center sm:px-8">
-            <p className="text-[0.68rem] tracking-[0.32em] text-ivory uppercase sm:text-xs">
+            <p className="text-balance text-[0.68rem] tracking-[0.16em] text-ivory uppercase sm:text-xs sm:tracking-[0.28em]">
               {event.hostLine}
             </p>
             <span
@@ -46,7 +46,7 @@ export function Invitation() {
                 <Monogram className="relative size-9" />
               </div>
 
-              <h1 className="mt-6 max-w-full text-balance font-display text-[2.85rem] leading-[0.92] font-medium text-ivory italic sm:text-7xl lg:text-[5.25rem]">
+              <h1 className="mt-6 max-w-full text-balance font-display text-[2.15rem] leading-[0.95] font-medium text-ivory italic sm:text-6xl lg:text-7xl">
                 {event.title}
               </h1>
 
@@ -130,7 +130,7 @@ export function Invitation() {
               >
                 What to expect
               </h2>
-              <p className="mx-auto mt-4 max-w-xl text-center font-display text-xl leading-snug text-ivory italic sm:text-2xl">
+              <p className="mx-auto mt-4 max-w-2xl text-center font-display text-lg leading-relaxed text-ivory italic sm:text-xl">
                 {event.activities}
               </p>
               <ExpectCards cards={event.expectCards} />

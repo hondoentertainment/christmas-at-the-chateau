@@ -47,7 +47,7 @@ export function faqItems(
 ): { question: string; answer: string }[] {
   const href = partifulHref(details.partifulUrl);
   const rsvp = href
-    ? `RSVP through Partiful at ${href}`
+    ? "RSVP through Partiful."
     : `RSVP through Partiful. ${INVITE_LINK_COMING_SOON}`;
 
   return [

@@ -35,18 +35,28 @@ test("Partiful URL is a link only when it is a full http(s) URL", () => {
   );
 });
 
-test("the shipped config does not invent a time, room, or invite link", () => {
-  assert.equal(event.time, "");
+test("the shipped config uses the Partiful invite", () => {
+  assert.equal(event.time, "6:30 p.m. PT");
   assert.equal(event.room, "");
-  assert.equal(event.partifulUrl, "");
-  assert.equal(partifulHref(event.partifulUrl), null);
-  assert.equal(displayTime(event.time), TIME_COMING_SOON);
+  assert.equal(
+    event.partifulUrl,
+    "https://partiful.com/e/GMNqMqFve1woi5W6H1qa?c=HOqqKsB4",
+  );
+  assert.equal(
+    partifulHref(event.partifulUrl),
+    "https://partiful.com/e/GMNqMqFve1woi5W6H1qa?c=HOqqKsB4",
+  );
+  assert.equal(displayTime(event.time), "6:30 p.m. PT");
   assert.equal(INVITE_LINK_COMING_SOON, "Invite link coming soon");
+  assert.equal(event.title, "Christmas at the Chateau Holiday Party");
+  assert.equal(event.hostLine, "Hosted by Kyle Henderson");
   assert.equal(event.countdown.timeZone, "America/Los_Angeles");
   assert.equal(event.countdown.year, 2026);
   assert.equal(event.countdown.month, 12);
   assert.equal(event.countdown.day, 5);
-  assert.match(siteDescription(event), /Time coming soon/);
+  assert.equal(event.countdown.hour, 18);
+  assert.equal(event.countdown.minute, 30);
+  assert.match(siteDescription(event), /6:30 p\.m\. PT/);
   assert.match(siteDescription(event), /Greenlake Village, Seattle/);
   assert.doesNotMatch(siteDescription(event), /unit|room|guest name/i);
   assert.equal(isUnfilled(event.dressCode), false);

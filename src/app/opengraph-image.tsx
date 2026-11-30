@@ -69,9 +69,10 @@ export default async function OpenGraphImage() {
                 fontFamily: "Cormorant Garamond",
                 fontStyle: "italic",
                 fontWeight: 500,
-                fontSize: 84,
+                fontSize: 60,
                 lineHeight: 0.95,
                 textAlign: "center",
+                maxWidth: 920,
               }}
             >
               {event.title}

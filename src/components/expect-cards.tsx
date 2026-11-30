@@ -1,19 +1,19 @@
 import type { ExpectCard } from "@/config/event";
 import {
-  AudioLines,
+  CakeSlice,
   Camera,
-  Dice5,
+  Martini,
+  PersonStanding,
   Sparkles,
   Utensils,
-  Wine,
   type LucideIcon,
 } from "lucide-react";
 
 const icons: Record<ExpectCard["id"], LucideIcon> = {
   food: Utensils,
-  drinks: Wine,
-  music: AudioLines,
-  games: Dice5,
+  desserts: CakeSlice,
+  cocktails: Martini,
+  dancing: PersonStanding,
   "photo-booth": Camera,
   surprise: Sparkles,
 };

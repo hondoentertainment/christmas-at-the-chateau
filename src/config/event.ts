@@ -27,7 +27,7 @@ export type GalleryPhoto = {
 };
 
 export type ExpectCard = {
-  id: "food" | "drinks" | "music" | "games" | "photo-booth" | "surprise";
+  id: "food" | "desserts" | "cocktails" | "dancing" | "photo-booth" | "surprise";
   label: string;
 };
 
@@ -69,17 +69,17 @@ export type EventDetails = {
 };
 
 export const event: EventDetails = {
-  title: "Christmas at the chateau",
-  hostLine: "Kyle's holiday party",
+  title: "Christmas at the Chateau Holiday Party",
+  hostLine: "Hosted by Kyle Henderson",
   dateLabel: "Saturday, December 5, 2026",
-  time: "",
+  time: "6:30 p.m. PT",
   countdown: {
     timeZone: "America/Los_Angeles",
     year: 2026,
     month: 12,
     day: 5,
-    hour: 0,
-    minute: 0,
+    hour: 18,
+    minute: 30,
   },
   countdownCaption: "Pacific time",
   locationName: "Greenlake Village",
@@ -92,11 +92,11 @@ export const event: EventDetails = {
   mapLabel: "Google Maps",
   parkingNote:
     "Greenlake Village has garage entrances on NE 71st St and NE 72nd St.",
-  partifulUrl: "",
+  partifulUrl: "https://partiful.com/e/GMNqMqFve1woi5W6H1qa?c=HOqqKsB4",
   rsvpLabel: "RSVP on Partiful",
   rsvpChannel: "Through Partiful",
   activities:
-    "We'll have food, drinks, music, games, a photo booth, and maybe a surprise or two.",
+    "We're back with an upscale holiday party inspired by the cozy charm of a ski chateau! Join us for food, desserts, signature cocktails and mocktails, dancing, a photo booth, and more. Expect festive touches, familiar faces, and new friends as we celebrate the season together.",
   dressCodeLabel: "Dress code",
   dressCode:
     "Festive cocktail attire—think suit jackets and dressy holiday wear. Leave the tuxedos and full formalwear at home.",
@@ -104,11 +104,11 @@ export const event: EventDetails = {
   adultsOnlyNote: "Please keep children and pets at home.",
   expectCards: [
     { id: "food", label: "Food" },
-    { id: "drinks", label: "Drinks" },
-    { id: "music", label: "Music" },
-    { id: "games", label: "Games" },
+    { id: "desserts", label: "Desserts" },
+    { id: "cocktails", label: "Signature cocktails and mocktails" },
+    { id: "dancing", label: "Dancing" },
     { id: "photo-booth", label: "Photo booth" },
-    { id: "surprise", label: "A surprise or two" },
+    { id: "surprise", label: "Maybe a surprise or two" },
   ],
   gallery: [],
   galleryEmpty: "Photos from the night will appear here after December 5",

@@ -1,6 +1,6 @@
 # Christmas at the chateau
 
-A one-page invitation for Kyle's holiday party on Saturday, December 5, 2026 at Greenlake Village in Seattle.
+A one-page invitation for Christmas at the Chateau Holiday Party, hosted by Kyle Henderson, on Saturday, December 5, 2026 at 6:30 p.m. PT at Greenlake Village in Seattle.
 
 ## Edit the details
 
@@ -11,7 +11,8 @@ Everything a guest can read lives in [`src/config/event.ts`](src/config/event.ts
 | `time` | Shows **Time coming soon** | The time is printed under the date |
 | `partifulUrl` | Shows **Invite link coming soon** and is not a link | A full `https://` Partiful URL becomes the RSVP button |
 | `room` | Hidden. The room is not known yet, so nothing is shown | The room line appears under the address |
-| `activities` | The “What to expect” line | Food, drinks, music, games, and the rest of the plan |
+| `activities` | The invite blurb under What to expect | The party description |
+| `expectCards` | The icon cards | Food, desserts, drinks, dancing, photo booth, surprise |
 | `dressCode` | Shown under Dress code | The attire note |
 | `adultsOnlyLabel` and `adultsOnlyNote` | The adults-only callout | Who the party is for |
 | `countdown.hour` and `countdown.minute` | `0` and `0` count down to the start of December 5 | Set a 24-hour clock time in Pacific time, such as `19` and `30` for 7:30 p.m. |
