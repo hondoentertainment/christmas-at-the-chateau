@@ -4,27 +4,7 @@ import { CrestSnow } from "@/components/snow";
 import { DiamondRule, Monogram } from "@/components/monogram";
 import { RsvpControl } from "@/components/rsvp-control";
 import { event } from "@/config/event";
-import { displayTime, isUnfilled } from "@/lib/event-display";
-
-function ExpectNote({ label, value }: { label: string; value: string }) {
-  const pending = isUnfilled(value);
-
-  return (
-    <div className="border border-gold/30 bg-black/15 p-4">
-      <h3 className="text-[0.68rem] tracking-[0.22em] text-gold uppercase">
-        {label}
-      </h3>
-      <p className="mt-2 font-display text-3xl leading-none text-ivory italic">
-        {pending ? "TBD" : value}
-      </p>
-      {pending ? (
-        <p className="mt-3 inline-flex border border-gold/40 bg-burgundy/50 px-2 py-1 text-[0.62rem] tracking-[0.16em] text-ivory uppercase">
-          To be filled in
-        </p>
-      ) : null}
-    </div>
-  );
-}
+import { displayTime } from "@/lib/event-display";
 
 export function Invitation() {
   const room = event.room.trim();
@@ -132,16 +112,25 @@ export function Invitation() {
               >
                 What to expect
               </h2>
-              <p className="mx-auto mt-3 max-w-md text-center text-sm leading-relaxed text-ivory-dim">
-                {event.expectIntro}
+              <p className="mx-auto mt-4 max-w-xl text-center font-display text-xl leading-snug text-ivory italic sm:text-2xl">
+                {event.activities}
               </p>
-              <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                <ExpectNote label={event.dressCodeLabel} value={event.dressCode} />
-                <ExpectNote
-                  label={event.foodLabel}
-                  value={event.foodAndDrinks}
-                />
+              <div className="mx-auto mt-8 max-w-xl border border-gold/30 bg-black/15 px-5 py-5 text-center">
+                <h3 className="text-[0.68rem] tracking-[0.22em] text-gold uppercase">
+                  {event.dressCodeLabel}
+                </h3>
+                <p className="mt-3 text-base leading-relaxed text-ivory">
+                  {event.dressCode}
+                </p>
               </div>
+              <p className="mx-auto mt-4 max-w-xl border border-gold/70 bg-burgundy/70 px-5 py-4 text-center text-ivory">
+                <span className="block text-[0.68rem] tracking-[0.22em] text-gold uppercase">
+                  {event.adultsOnlyLabel}
+                </span>
+                <span className="mt-2 block text-sm leading-relaxed">
+                  {event.adultsOnlyNote}
+                </span>
+              </p>
             </section>
 
             <section aria-labelledby="travel-heading" className="mt-12">

@@ -8,7 +8,6 @@
  * - time: shows "Time coming soon"
  * - partifulUrl: shows "Invite link coming soon" and is not a link
  * - room: hidden until a room is known
- * - dressCode / foodAndDrinks: "TBD" is marked "To be filled in"
  *
  * The countdown uses America/Los_Angeles. hour 0 and minute 0 mean the
  * start of December 5, until a start time is known. Then set hour and
@@ -40,11 +39,11 @@ export type EventDetails = {
   partifulUrl: string;
   rsvpLabel: string;
   rsvpChannel: string;
-  expectIntro: string;
+  activities: string;
   dressCodeLabel: string;
   dressCode: string;
-  foodLabel: string;
-  foodAndDrinks: string;
+  adultsOnlyLabel: string;
+  adultsOnlyNote: string;
   guestNote: string;
 };
 
@@ -75,10 +74,12 @@ export const event: EventDetails = {
   partifulUrl: "",
   rsvpLabel: "RSVP on Partiful",
   rsvpChannel: "Through Partiful",
-  expectIntro: "A few details are still being settled.",
+  activities:
+    "We'll have food, drinks, music, games, a photo booth, and maybe a surprise or two.",
   dressCodeLabel: "Dress code",
-  dressCode: "TBD",
-  foodLabel: "Food and drinks",
-  foodAndDrinks: "TBD",
+  dressCode:
+    "Festive cocktail attire. Suit jackets and dressy holiday wear; leave tuxedos and full formalwear at home.",
+  adultsOnlyLabel: "Adults only",
+  adultsOnlyNote: "Please keep children and pets at home.",
   guestNote: "About 70 guests are invited.",
 };

@@ -49,4 +49,13 @@ test("the shipped config does not invent a time, room, or invite link", () => {
   assert.match(siteDescription(event), /Time coming soon/);
   assert.match(siteDescription(event), /Greenlake Village, Seattle/);
   assert.doesNotMatch(siteDescription(event), /unit|room|guest name/i);
+  assert.equal(isUnfilled(event.dressCode), false);
+  assert.equal(isUnfilled(event.activities), false);
+  assert.doesNotMatch(
+    `${event.dressCode} ${event.activities} ${event.adultsOnlyNote}`,
+    /TBD|to be filled in/i,
+  );
+  assert.match(event.dressCode, /Festive cocktail attire/);
+  assert.match(event.activities, /photo booth/);
+  assert.match(event.adultsOnlyNote, /children and pets/);
 });
