@@ -42,6 +42,25 @@ export function partifulHref(url: string): string | null {
   }
 }
 
+export function faqItems(
+  details: EventDetails,
+): { question: string; answer: string }[] {
+  const href = partifulHref(details.partifulUrl);
+  const rsvp = href
+    ? `RSVP through Partiful at ${href}`
+    : `RSVP through Partiful. ${INVITE_LINK_COMING_SOON}`;
+
+  return [
+    { question: "What should I wear?", answer: details.dressCode },
+    {
+      question: "Can I bring children or pets?",
+      answer: `${details.adultsOnlyLabel}. ${details.adultsOnlyNote}`,
+    },
+    { question: "How do I RSVP?", answer: rsvp },
+    { question: "Where do I park?", answer: details.parkingNote },
+  ];
+}
+
 export function siteDescription(details: EventDetails): string {
   const time = details.time.trim();
   const when = time

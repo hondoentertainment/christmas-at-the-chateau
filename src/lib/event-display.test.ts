@@ -58,4 +58,11 @@ test("the shipped config does not invent a time, room, or invite link", () => {
   assert.match(event.dressCode, /Festive cocktail attire/);
   assert.match(event.activities, /photo booth/);
   assert.match(event.adultsOnlyNote, /children and pets/);
+  assert.equal(event.addressLine, "427 NE 72nd St, Seattle, WA 98115");
+  assert.equal(event.gallery.length, 0);
+  assert.equal(
+    event.galleryEmpty,
+    "Photos from the night will appear here after December 5",
+  );
+  assert.equal(event.expectCards.length, 6);
 });

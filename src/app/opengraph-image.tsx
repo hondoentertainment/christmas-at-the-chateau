@@ -114,7 +114,7 @@ export default async function OpenGraphImage() {
                 color: "#e7dfd0",
               }}
             >
-              {event.locationName}, {event.locationCity}
+              {event.locationName}, {event.addressLine}
             </div>
           </div>
         </div>

@@ -1,10 +1,13 @@
-import { Button } from "@/components/ui/button";
 import { Countdown } from "@/components/countdown";
+import { ExpectCards } from "@/components/expect-cards";
+import { Gallery } from "@/components/gallery";
 import { CrestSnow } from "@/components/snow";
 import { DiamondRule, Monogram } from "@/components/monogram";
 import { RsvpControl } from "@/components/rsvp-control";
+import { ShareButton } from "@/components/share-button";
+import { Button } from "@/components/ui/button";
 import { event } from "@/config/event";
-import { displayTime } from "@/lib/event-display";
+import { displayTime, faqItems } from "@/lib/event-display";
 
 export function Invitation() {
   const room = event.room.trim();
@@ -24,6 +27,11 @@ export function Invitation() {
           </header>
 
           <div className="relative bg-pine/40 px-5 py-8 sm:px-10 sm:py-12">
+            <div
+              className="needle-field pointer-events-none absolute inset-0 z-0 opacity-[0.22]"
+              aria-hidden="true"
+            />
+            <div className="relative z-10">
             <CrestSnow />
             <div className="relative mx-auto flex max-w-xl flex-col items-center text-center">
               <div className="relative grid size-16 place-items-center text-gold">
@@ -70,6 +78,16 @@ export function Invitation() {
                   <p className="mt-2 text-sm tracking-wide text-gold">
                     {displayTime(event.time)}
                   </p>
+                  <div className="mt-4">
+                    <Button
+                      nativeButton={false}
+                      variant="outline"
+                      className="h-11 rounded-none border-gold/70 bg-transparent px-3 text-[0.68rem] tracking-[0.14em] whitespace-normal text-ivory uppercase hover:bg-gold/10"
+                      render={<a href="/event.ics" download />}
+                    >
+                      Add to calendar
+                    </Button>
+                  </div>
                 </div>
 
                 <div>
@@ -115,6 +133,7 @@ export function Invitation() {
               <p className="mx-auto mt-4 max-w-xl text-center font-display text-xl leading-snug text-ivory italic sm:text-2xl">
                 {event.activities}
               </p>
+              <ExpectCards cards={event.expectCards} />
               <div className="mx-auto mt-8 max-w-xl border border-gold/30 bg-black/15 px-5 py-5 text-center">
                 <h3 className="text-[0.68rem] tracking-[0.22em] text-gold uppercase">
                   {event.dressCodeLabel}
@@ -133,51 +152,97 @@ export function Invitation() {
               </p>
             </section>
 
+            <section aria-labelledby="gallery-heading" className="mt-12">
+              <h2
+                id="gallery-heading"
+                className="text-center font-display text-4xl text-ivory italic"
+              >
+                Gallery
+              </h2>
+              <div className="mt-6">
+                <Gallery
+                  photos={event.gallery}
+                  emptyTitle={event.galleryEmpty}
+                  emptyNote={event.galleryEmptyNote}
+                />
+              </div>
+            </section>
+
             <section aria-labelledby="travel-heading" className="mt-12">
               <h2
                 id="travel-heading"
                 className="text-center font-display text-4xl text-ivory italic"
               >
-                Getting there
+                Directions
               </h2>
-              <div className="mt-6 grid gap-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
-                <div>
-                  <p className="font-display text-2xl text-ivory italic">
-                    {event.locationName}, {event.locationCity}
-                  </p>
-                  <p className="mt-2 text-sm leading-relaxed text-ivory-dim">
-                    {event.locationArea}. {event.addressLine}
-                  </p>
-                  <p className="mt-4 border-l border-gold/70 pl-4 text-sm leading-relaxed text-ivory">
-                    {event.parkingNote}
-                  </p>
+              <div className="mt-6 border border-gold/35 bg-black/15 p-5 sm:p-6">
+                <p className="font-display text-2xl text-ivory italic">
+                  {event.locationName}
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-ivory">
+                  {event.addressLine}
+                </p>
+                <p className="mt-1 text-sm leading-relaxed text-ivory-dim">
+                  {event.locationArea}, {event.locationCity}
+                </p>
+                <p className="mt-4 border-l border-gold/70 pl-4 text-sm leading-relaxed text-ivory">
+                  {event.parkingNote}
+                </p>
+                <div className="mt-5">
+                  <Button
+                    nativeButton={false}
+                    variant="outline"
+                    className="h-auto min-h-12 rounded-none border-gold/70 bg-transparent px-4 py-3 text-center text-[0.72rem] tracking-[0.14em] whitespace-normal text-ivory uppercase hover:bg-gold/10"
+                    render={
+                      <a
+                        href={event.mapUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      />
+                    }
+                  >
+                    {event.mapLabel}
+                  </Button>
                 </div>
-                <Button
-                  nativeButton={false}
-                  variant="outline"
-                  className="h-auto min-h-12 rounded-none border-gold/70 bg-transparent px-4 py-3 text-center text-[0.72rem] tracking-[0.14em] whitespace-normal text-ivory uppercase hover:bg-gold/10"
-                  render={
-                    <a
-                      href={event.mapUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    />
-                  }
-                >
-                  {event.mapLabel}
-                </Button>
               </div>
+            </section>
+
+            <section aria-labelledby="faq-heading" className="mt-12">
+              <h2
+                id="faq-heading"
+                className="text-center font-display text-4xl text-ivory italic"
+              >
+                Questions
+              </h2>
+              <dl className="mx-auto mt-6 max-w-xl">
+                {faqItems(event).map((item) => (
+                  <div key={item.question} className="border-t border-gold/30 py-4">
+                    <dt className="text-[0.68rem] tracking-[0.18em] text-gold uppercase">
+                      {item.question}
+                    </dt>
+                    <dd className="mt-2 text-sm leading-relaxed text-ivory">
+                      {item.answer}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </section>
 
             <footer className="mt-12 text-center">
               <DiamondRule />
-              <p className="mt-6 font-display text-xl text-ivory italic">
+              <p className="mt-6 font-display text-2xl text-ivory italic">
+                {event.title}
+              </p>
+              <p className="mt-2 text-sm text-ivory-dim">{event.dateLabel}</p>
+              <p className="mt-1 text-sm text-ivory-dim">{event.addressLine}</p>
+              <p className="mt-4 font-display text-xl text-ivory italic">
                 {event.guestNote}
               </p>
-              <p className="mt-2 text-[0.65rem] tracking-[0.22em] text-gold uppercase">
-                {event.dateLabel}
-              </p>
+              <div className="mt-6 flex justify-center">
+                <ShareButton />
+              </div>
             </footer>
+            </div>
           </div>
         </div>
       </article>

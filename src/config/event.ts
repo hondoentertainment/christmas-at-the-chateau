@@ -12,7 +12,24 @@
  * The countdown uses America/Los_Angeles. hour 0 and minute 0 mean the
  * start of December 5, until a start time is known. Then set hour and
  * minute on a 24-hour clock (19 and 30 is 7:30 in the evening).
+ * Leave `time` empty for an all-day calendar file. When you set `time`,
+ * also set hour and minute so the countdown and the calendar match.
+ *
+ * Photos: put files in public/gallery/ and append to `gallery`.
+ * { src: "/gallery/booth-1.jpg", alt: "Describe the photo", width: 1200, height: 1600 }
  */
+
+export type GalleryPhoto = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+
+export type ExpectCard = {
+  id: "food" | "drinks" | "music" | "games" | "photo-booth" | "surprise";
+  label: string;
+};
 
 export type EventDetails = {
   title: string;
@@ -44,6 +61,10 @@ export type EventDetails = {
   dressCode: string;
   adultsOnlyLabel: string;
   adultsOnlyNote: string;
+  expectCards: ExpectCard[];
+  gallery: GalleryPhoto[];
+  galleryEmpty: string;
+  galleryEmptyNote: string;
   guestNote: string;
 };
 
@@ -64,11 +85,11 @@ export const event: EventDetails = {
   locationName: "Greenlake Village",
   locationCity: "Seattle",
   locationArea: "Green Lake / Roosevelt area",
-  addressLine: "NE 72nd St, Seattle, WA 98115",
+  addressLine: "427 NE 72nd St, Seattle, WA 98115",
   room: "",
   mapUrl:
-    "https://www.google.com/maps/search/?api=1&query=Greenlake+Village+Seattle",
-  mapLabel: "Map of Greenlake Village, Seattle",
+    "https://www.google.com/maps/search/?api=1&query=Greenlake+Village+427+NE+72nd+St+Seattle+WA+98115",
+  mapLabel: "Google Maps",
   parkingNote:
     "Greenlake Village has garage entrances on NE 71st St and NE 72nd St.",
   partifulUrl: "",
@@ -78,8 +99,19 @@ export const event: EventDetails = {
     "We'll have food, drinks, music, games, a photo booth, and maybe a surprise or two.",
   dressCodeLabel: "Dress code",
   dressCode:
-    "Festive cocktail attire. Suit jackets and dressy holiday wear; leave tuxedos and full formalwear at home.",
+    "Festive cocktail attire—think suit jackets and dressy holiday wear. Leave the tuxedos and full formalwear at home.",
   adultsOnlyLabel: "Adults only",
   adultsOnlyNote: "Please keep children and pets at home.",
+  expectCards: [
+    { id: "food", label: "Food" },
+    { id: "drinks", label: "Drinks" },
+    { id: "music", label: "Music" },
+    { id: "games", label: "Games" },
+    { id: "photo-booth", label: "Photo booth" },
+    { id: "surprise", label: "A surprise or two" },
+  ],
+  gallery: [],
+  galleryEmpty: "Photos from the night will appear here after December 5",
+  galleryEmptyNote: "Photo booth shots will land here.",
   guestNote: "About 70 guests are invited.",
 };

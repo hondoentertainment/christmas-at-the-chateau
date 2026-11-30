@@ -135,6 +135,20 @@
   }
 }
 
+.needle-field {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='%23d4bc7d' stroke-opacity='0.45' stroke-width='0.7'><path d='M28 46c10-2 16-12 18-22 3 10 10 20 20 22-10 3-17 11-20 22-3-11-10-19-18-22Z'/><path d='M96 108c8-1 12-9 14-18 2 9 8 16 16 18-8 2-13 8-15 16-2-8-7-14-15-16Z'/></svg>");
+  background-size: 160px 160px;
+}
+
+dialog.lightbox {
+  margin: auto;
+  max-height: calc(100vh - 1.5rem);
+}
+
+dialog.lightbox::backdrop {
+  background: rgba(8, 16, 13, 0.84);
+}
+
 .snowflake {
   position: fixed;
   top: 0;

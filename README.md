@@ -15,8 +15,30 @@ Everything a guest can read lives in [`src/config/event.ts`](src/config/event.ts
 | `dressCode` | Shown under Dress code | The attire note |
 | `adultsOnlyLabel` and `adultsOnlyNote` | The adults-only callout | Who the party is for |
 | `countdown.hour` and `countdown.minute` | `0` and `0` count down to the start of December 5 | Set a 24-hour clock time in Pacific time, such as `19` and `30` for 7:30 p.m. |
+| `addressLine` and `mapUrl` | The directions card | The street address and Google Maps link |
+| `gallery` | Empty until photos are added | One entry per photo, with alt text |
 
 Leave `countdown.timeZone` as `America/Los_Angeles`. Do not add guest names.
+
+While `time` is empty, **Add to calendar** downloads an all-day event for Saturday, December 5, 2026. When you fill in `time`, also set `countdown.hour` and `countdown.minute`. The file then starts at that Pacific time and does not invent an end time.
+
+## Add photos
+
+There are no photos yet. Do not drop in stock or generated images.
+
+1. Save each picture in `public/gallery/`.
+2. Add it to the `gallery` list in `src/config/event.ts`:
+
+```ts
+{
+  src: "/gallery/booth-1.jpg",
+  alt: "Describe who or what is in the photo",
+  width: 1200,
+  height: 1600,
+}
+```
+
+`alt` is required. `width` and `height` are the file’s pixel size. An empty list shows “Photos from the night will appear here after December 5.” The grid opens a lightbox with arrow keys, Escape, and swipe.
 
 `partifulUrl` is used only when it is a full `http://` or `https://` URL. Any other value keeps the coming-soon line, so a half-written link never becomes a broken button.
 
