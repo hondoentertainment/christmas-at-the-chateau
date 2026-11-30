@@ -13,6 +13,9 @@ Everything a guest can read lives in [`src/config/event.ts`](src/config/event.ts
 | `room` | Hidden. The room is not known yet, so nothing is shown | The room line appears under the address |
 | `activities` | The invite blurb under What to expect | The party description |
 | `expectCards` | The icon cards | Food, desserts, drinks, dancing, photo booth, surprise |
+| `showGames` | `false` hides the Games link and section | Turn the section off without deleting the list |
+| `games` | Each card’s name, how to play, and optional `when` | Leave `when` blank unless a time is actually set |
+| `gamesNote` | The line under the Games heading | Currently “Games may change on the night.” |
 | `dressCode` | Shown under Dress code | The attire note |
 | `adultsOnlyLabel` and `adultsOnlyNote` | The adults-only callout | Who the party is for |
 | `countdown.hour` and `countdown.minute` | `0` and `0` count down to the start of December 5 | Set a 24-hour clock time in Pacific time, such as `19` and `30` for 7:30 p.m. |

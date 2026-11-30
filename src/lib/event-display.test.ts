@@ -75,4 +75,12 @@ test("the shipped config uses the Partiful invite", () => {
     "Photos from the night will appear here after December 5",
   );
   assert.equal(event.expectCards.length, 6);
+  assert.equal(event.showGames, true);
+  assert.equal(event.gamesNote, "Games may change on the night.");
+  assert.ok(event.games.length >= 4 && event.games.length <= 5);
+  assert.ok(event.games.every((game) => !game.when));
+  assert.doesNotMatch(
+    event.games.map((game) => `${game.name} ${game.howToPlay}`).join(" "),
+    /prize|team|confirmed|^\s*\d{1,2}:\d{2}/i,
+  );
 });

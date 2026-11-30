@@ -33,13 +33,13 @@ export function Countdown() {
         Countdown to {event.dateLabel} in {event.countdownCaption}.
         {remaining
           ? remaining.done
-            ? " The date has arrived."
+            ? " The start time has arrived."
             : ` ${remaining.days} days, ${remaining.hours} hours, ${remaining.minutes} minutes, ${remaining.seconds} seconds.`
           : " Loading."}
       </p>
       {remaining?.done ? (
         <p className="text-center font-display text-3xl italic text-ivory">
-          The date has arrived.
+          The start time has arrived.
         </p>
       ) : (
         <div className="grid grid-cols-4 gap-2 sm:gap-3" aria-hidden="true">

@@ -9,6 +9,14 @@ import { Button } from "@/components/ui/button";
 import { event } from "@/config/event";
 import { displayTime, faqItems } from "@/lib/event-display";
 
+const pageLinks = [
+  { href: "#expect-heading", label: "What to expect" },
+  ...(event.showGames ? [{ href: "#games", label: "Games" }] : []),
+  { href: "#gallery-heading", label: "Gallery" },
+  { href: "#travel-heading", label: "Directions" },
+  { href: "#faq-heading", label: "Questions" },
+];
+
 export function Invitation() {
   const room = event.room.trim();
 
@@ -53,6 +61,20 @@ export function Invitation() {
               <p className="mt-5 font-display text-xl text-ivory italic sm:text-2xl">
                 {event.dateLabel}
               </p>
+              <nav
+                aria-label="On this page"
+                className="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-1"
+              >
+                {pageLinks.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    className="inline-flex min-h-11 items-center px-1 text-[0.68rem] tracking-[0.14em] text-gold uppercase underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </nav>
             </div>
 
             <div className="mt-8">
@@ -123,7 +145,7 @@ export function Invitation() {
               </div>
             </section>
 
-            <section aria-labelledby="expect-heading" className="mt-12">
+            <section aria-labelledby="expect-heading" className="mt-12 scroll-mt-8">
               <h2
                 id="expect-heading"
                 className="text-center font-display text-4xl text-ivory italic"
@@ -152,7 +174,45 @@ export function Invitation() {
               </p>
             </section>
 
-            <section aria-labelledby="gallery-heading" className="mt-12">
+            {event.showGames ? (
+              <section
+                id="games"
+                aria-labelledby="games-heading"
+                className="mt-12 scroll-mt-8"
+              >
+                <h2
+                  id="games-heading"
+                  className="text-center font-display text-4xl text-ivory italic"
+                >
+                  Games
+                </h2>
+                <p className="mx-auto mt-3 max-w-md text-center text-sm leading-relaxed text-ivory-dim">
+                  {event.gamesNote}
+                </p>
+                <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+                  {event.games.map((game) => (
+                    <li
+                      key={game.name}
+                      className="border border-gold/35 bg-black/15 p-5 text-left"
+                    >
+                      <h3 className="font-display text-2xl leading-tight text-ivory italic">
+                        {game.name}
+                      </h3>
+                      {game.when?.trim() ? (
+                        <p className="mt-2 text-[0.68rem] tracking-[0.18em] text-gold uppercase">
+                          {game.when.trim()}
+                        </p>
+                      ) : null}
+                      <p className="mt-3 text-sm leading-relaxed text-ivory">
+                        {game.howToPlay}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
+
+            <section aria-labelledby="gallery-heading" className="mt-12 scroll-mt-8">
               <h2
                 id="gallery-heading"
                 className="text-center font-display text-4xl text-ivory italic"
@@ -168,7 +228,7 @@ export function Invitation() {
               </div>
             </section>
 
-            <section aria-labelledby="travel-heading" className="mt-12">
+            <section aria-labelledby="travel-heading" className="mt-12 scroll-mt-8">
               <h2
                 id="travel-heading"
                 className="text-center font-display text-4xl text-ivory italic"
@@ -207,7 +267,7 @@ export function Invitation() {
               </div>
             </section>
 
-            <section aria-labelledby="faq-heading" className="mt-12">
+            <section aria-labelledby="faq-heading" className="mt-12 scroll-mt-8">
               <h2
                 id="faq-heading"
                 className="text-center font-display text-4xl text-ivory italic"
