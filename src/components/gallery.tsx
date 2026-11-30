@@ -14,8 +14,12 @@ export function Gallery({ photos, emptyTitle, emptyNote }: GalleryProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const pointerStart = useRef<number | null>(null);
+  const triggers = useRef<Array<HTMLButtonElement | null>>([]);
+  const opener = useRef<number | null>(null);
 
-  const close = useCallback(() => setOpenIndex(null), []);
+  const closeDialog = useCallback(() => {
+    dialogRef.current?.close();
+  }, []);
   const show = useCallback(
     (index: number) => {
       if (photos.length === 0) return;
@@ -34,6 +38,19 @@ export function Gallery({ photos, emptyTitle, emptyNote }: GalleryProps) {
     }
     if (!dialog.open) dialog.showModal();
   }, [openIndex]);
+
+  function openFrom(index: number) {
+    opener.current = index;
+    show(index);
+  }
+
+  function handleDialogClose() {
+    const index = opener.current;
+    setOpenIndex(null);
+    requestAnimationFrame(() => {
+      if (index !== null) triggers.current[index]?.focus();
+    });
+  }
 
   const photo = openIndex === null ? null : photos[openIndex];
 
@@ -55,8 +72,11 @@ export function Gallery({ photos, emptyTitle, emptyNote }: GalleryProps) {
             <button
               key={`${item.src}-${index}`}
               type="button"
+              ref={(node) => {
+                triggers.current[index] = node;
+              }}
               className="mb-3 block w-full break-inside-avoid border border-gold/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-              onClick={() => show(index)}
+              onClick={() => openFrom(index)}
             >
               <Image
                 src={item.src}
@@ -75,7 +95,7 @@ export function Gallery({ photos, emptyTitle, emptyNote }: GalleryProps) {
         ref={dialogRef}
         className="lightbox w-[min(960px,calc(100vw-1.5rem))] border border-gold/70 bg-evergreen p-0 text-ivory"
         aria-label={photo ? photo.alt : "Photo"}
-        onClose={close}
+        onClose={handleDialogClose}
         onKeyDown={(event) => {
           if (photos.length < 2) return;
           if (event.key === "ArrowRight") {
@@ -109,7 +129,7 @@ export function Gallery({ photos, emptyTitle, emptyNote }: GalleryProps) {
               <button
                 type="button"
                 className="min-h-11 px-3 text-[0.72rem] tracking-[0.16em] text-ivory uppercase"
-                onClick={close}
+                onClick={closeDialog}
               >
                 Close
               </button>

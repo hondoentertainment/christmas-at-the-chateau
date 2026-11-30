@@ -21,15 +21,29 @@ const sans = Outfit({
 
 const description = siteDescription(event);
 
-function metadataBaseUrl(): URL {
-  const host =
-    process.env.VERCEL_URL ?? process.env.VERCEL_PROJECT_PRODUCTION_URL;
-  if (host) return new URL(`https://${host}`);
+function metadataBaseUrl(): URL | undefined {
+  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (configured) return new URL(configured);
+
+  const vercelHost =
+    process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim() ||
+    process.env.VERCEL_URL?.trim();
+  if (vercelHost) {
+    return new URL(
+      vercelHost.startsWith("http://") || vercelHost.startsWith("https://")
+        ? vercelHost
+        : `https://${vercelHost}`,
+    );
+  }
+
+  if (process.env.NODE_ENV === "production") return undefined;
   return new URL("http://127.0.0.1:4721");
 }
 
+const metadataBase = metadataBaseUrl();
+
 export const metadata: Metadata = {
-  metadataBase: metadataBaseUrl(),
+  ...(metadataBase ? { metadataBase } : {}),
   title: event.title,
   description,
   applicationName: event.title,

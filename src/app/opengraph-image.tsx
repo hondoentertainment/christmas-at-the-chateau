@@ -8,13 +8,24 @@ export const alt = siteDescription(event);
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default async function OpenGraphImage() {
+async function loadOgFonts() {
+  "use cache";
   const [medium, italic] = await Promise.all([
     readFile(join(process.cwd(), "src/fonts/CormorantGaramond-Medium.woff")),
     readFile(
       join(process.cwd(), "src/fonts/CormorantGaramond-MediumItalic.woff"),
     ),
   ]);
+  return {
+    medium: Buffer.from(medium).toString("base64"),
+    italic: Buffer.from(italic).toString("base64"),
+  };
+}
+
+export default async function OpenGraphImage() {
+  const fonts = await loadOgFonts();
+  const medium = Buffer.from(fonts.medium, "base64");
+  const italic = Buffer.from(fonts.italic, "base64");
 
   const timeLine = displayTime(event.time);
 

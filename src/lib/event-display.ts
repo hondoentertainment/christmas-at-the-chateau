@@ -42,13 +42,15 @@ export function partifulHref(url: string): string | null {
   }
 }
 
-export function faqItems(
-  details: EventDetails,
-): { question: string; answer: string }[] {
+export type FaqItem = {
+  question: string;
+  answer: string;
+  /** When set, the word "Partiful" in `answer` is the link. */
+  href?: string;
+};
+
+export function faqItems(details: EventDetails): FaqItem[] {
   const href = partifulHref(details.partifulUrl);
-  const rsvp = href
-    ? "RSVP through Partiful."
-    : `RSVP through Partiful. ${INVITE_LINK_COMING_SOON}`;
 
   return [
     { question: "What should I wear?", answer: details.dressCode },
@@ -56,7 +58,12 @@ export function faqItems(
       question: "Can I bring children or pets?",
       answer: `${details.adultsOnlyLabel}. ${details.adultsOnlyNote}`,
     },
-    { question: "How do I RSVP?", answer: rsvp },
+    href
+      ? { question: "How do I RSVP?", answer: "RSVP through Partiful.", href }
+      : {
+          question: "How do I RSVP?",
+          answer: `RSVP through Partiful. ${INVITE_LINK_COMING_SOON}`,
+        },
     { question: "Where do I park?", answer: details.parkingNote },
   ];
 }
@@ -66,5 +73,5 @@ export function siteDescription(details: EventDetails): string {
   const when = time
     ? `${details.dateLabel}, ${time}`
     : `${details.dateLabel}. ${TIME_COMING_SOON}`;
-  return `${when} · ${details.locationName}, ${details.locationCity}.`;
+  return `${when} · ${details.locationName}, ${details.locationCity}. ${details.adultsOnlyLabel}. ${details.adultsOnlyNote}`;
 }

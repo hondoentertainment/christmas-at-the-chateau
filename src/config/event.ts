@@ -76,7 +76,6 @@ export type EventDetails = {
   gallery: GalleryPhoto[];
   galleryEmpty: string;
   galleryEmptyNote: string;
-  guestNote: string;
 };
 
 export const event: EventDetails = {
@@ -153,5 +152,4 @@ export const event: EventDetails = {
   gallery: [],
   galleryEmpty: "Photos from the night will appear here after December 5",
   galleryEmptyNote: "Photo booth shots will land here.",
-  guestNote: "About 70 guests are invited.",
 };

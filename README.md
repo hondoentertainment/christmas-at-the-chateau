@@ -24,6 +24,10 @@ Everything a guest can read lives in [`src/config/event.ts`](src/config/event.ts
 
 Leave `countdown.timeZone` as `America/Los_Angeles`. Do not add guest names.
 
+## Site URL
+
+Share tags need an absolute site URL. Set `NEXT_PUBLIC_SITE_URL` to the public `https://` origin, with no path, once a domain exists. If that variable is unset, the build uses `VERCEL_PROJECT_PRODUCTION_URL`, then `VERCEL_URL`. A production build does not fall back to localhost, and this project does not invent a domain.
+
 While `time` is empty, **Add to calendar** downloads an all-day event for Saturday, December 5, 2026. When you fill in `time`, also set `countdown.hour` and `countdown.minute`. The file then starts at that Pacific time and does not invent an end time.
 
 ## Add photos

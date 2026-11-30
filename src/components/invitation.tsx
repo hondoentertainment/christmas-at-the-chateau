@@ -120,8 +120,6 @@ export function Invitation() {
                     {event.locationName}
                   </p>
                   <p className="mt-2 text-sm leading-relaxed text-ivory-dim">
-                    {event.locationCity}
-                    <br />
                     {event.locationArea}
                     <br />
                     {event.addressLine}
@@ -243,7 +241,7 @@ export function Invitation() {
                   {event.addressLine}
                 </p>
                 <p className="mt-1 text-sm leading-relaxed text-ivory-dim">
-                  {event.locationArea}, {event.locationCity}
+                  {event.locationArea}
                 </p>
                 <p className="mt-4 border-l border-gold/70 pl-4 text-sm leading-relaxed text-ivory">
                   {event.parkingNote}
@@ -281,7 +279,22 @@ export function Invitation() {
                       {item.question}
                     </dt>
                     <dd className="mt-2 text-sm leading-relaxed text-ivory">
-                      {item.answer}
+                      {item.href ? (
+                        <>
+                          RSVP through{" "}
+                          <a
+                            href={item.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="underline decoration-gold/70 underline-offset-4"
+                          >
+                            Partiful
+                          </a>
+                          .
+                        </>
+                      ) : (
+                        item.answer
+                      )}
                     </dd>
                   </div>
                 ))}
@@ -295,9 +308,6 @@ export function Invitation() {
               </p>
               <p className="mt-2 text-sm text-ivory-dim">{event.dateLabel}</p>
               <p className="mt-1 text-sm text-ivory-dim">{event.addressLine}</p>
-              <p className="mt-4 font-display text-xl text-ivory italic">
-                {event.guestNote}
-              </p>
               <div className="mt-6 flex justify-center">
                 <ShareButton />
               </div>
