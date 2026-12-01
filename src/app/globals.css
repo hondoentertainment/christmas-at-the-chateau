@@ -273,6 +273,11 @@ html[data-page-hidden] :is(.snowflake, .crest-flake, .twinkle) {
     display: none !important;
   }
 
+  article img {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
   article .invite-heading::after {
     background: #1a140c !important;
   }

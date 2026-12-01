@@ -64,6 +64,8 @@ export type LookbookLook = {
   title: string;
   description: string;
   motif: LookbookMotif;
+  image: string;
+  imageAlt: string;
   swatches: LookbookSwatch[];
 };
 
@@ -184,6 +186,9 @@ export const event: EventDetails = {
           description:
             "A velvet jacket worn with the collar open, in the dressy holiday range.",
           motif: "velvet-blazer",
+          image: "/lookbook/velvet-blazer.webp",
+          imageAlt:
+            "A burgundy velvet blazer worn with an ivory shirt, collar open, at a festive chateau holiday party.",
           swatches: [
             { name: "Burgundy", hex: "#7a2433" },
             { name: "Ivory", hex: "#f6f1e6" },
@@ -194,6 +199,9 @@ export const event: EventDetails = {
           description:
             "A dark suit jacket with a festive pocket square, not a tuxedo.",
           motif: "pocket-square",
+          image: "/lookbook/pocket-square.webp",
+          imageAlt:
+            "A dark evergreen suit jacket with a gold festive pocket square, not a tuxedo, at a festive chateau holiday party.",
           swatches: [
             { name: "Evergreen", hex: "#10241b" },
             { name: "Gold", hex: "#d4bc7d" },
@@ -203,6 +211,9 @@ export const event: EventDetails = {
           title: "Knit and tailored trousers",
           description: "A polished knit with tailored trousers.",
           motif: "knit-trousers",
+          image: "/lookbook/knit-trousers.webp",
+          imageAlt:
+            "A pine-green knit worn with tailored dark trousers at a festive chateau holiday party.",
           swatches: [
             { name: "Pine", hex: "#1a3a2c" },
             { name: "Ivory", hex: "#f6f1e6" },
@@ -213,6 +224,9 @@ export const event: EventDetails = {
           description:
             "A suit jacket with a small metallic accent, such as a pocket square.",
           motif: "jacket-accent",
+          image: "/lookbook/jacket-accent.webp",
+          imageAlt:
+            "A dark evergreen suit jacket with a metallic gold pocket square and a burgundy knit at a festive chateau holiday party.",
           swatches: [
             { name: "Evergreen", hex: "#10241b" },
             { name: "Gold", hex: "#d4bc7d" },
@@ -228,6 +242,9 @@ export const event: EventDetails = {
           title: "Jewel-tone cocktail dress",
           description: "A cocktail dress in a deep holiday color.",
           motif: "jewel-dress",
+          image: "/lookbook/jewel-dress.webp",
+          imageAlt:
+            "A deep burgundy jewel-tone cocktail dress with gold jewelry at a festive chateau holiday party.",
           swatches: [
             { name: "Burgundy", hex: "#7a2433" },
             { name: "Pine", hex: "#1a3a2c" },
@@ -239,6 +256,9 @@ export const event: EventDetails = {
           description:
             "Dressy holiday wear with a sequin or metallic accent, not full formalwear.",
           motif: "metallic",
+          image: "/lookbook/metallic.webp",
+          imageAlt:
+            "A dark evergreen cocktail dress with gold sequin detailing and a gold clutch at a festive chateau holiday party.",
           swatches: [
             { name: "Evergreen", hex: "#10241b" },
             { name: "Gold", hex: "#d4bc7d" },
@@ -248,6 +268,9 @@ export const event: EventDetails = {
           title: "Dressy jumpsuit",
           description: "A tailored jumpsuit in a dark or jewel tone.",
           motif: "jumpsuit",
+          image: "/lookbook/jumpsuit.webp",
+          imageAlt:
+            "A tailored burgundy jumpsuit at a festive chateau holiday party.",
           swatches: [
             { name: "Burgundy", hex: "#7a2433" },
             { name: "Ivory", hex: "#f6f1e6" },
@@ -257,6 +280,9 @@ export const event: EventDetails = {
           title: "Dressy separates",
           description: "A dressy top with tailored trousers or a skirt.",
           motif: "separates",
+          image: "/lookbook/separates.webp",
+          imageAlt:
+            "An ivory dressy blouse with tailored evergreen trousers, a slim gold-accent belt, and a gold clutch at a festive chateau holiday party.",
           swatches: [
             { name: "Ivory", hex: "#f6f1e6" },
             { name: "Evergreen", hex: "#10241b" },

@@ -92,6 +92,16 @@ test("the shipped config uses the Partiful invite", () => {
       (group) => group.looks.length >= 3 && group.looks.length <= 4,
     ),
   );
+  assert.ok(
+    event.lookbook.every((group) =>
+      group.looks.every(
+        (look) =>
+          look.image.startsWith("/lookbook/") &&
+          look.image.endsWith(".webp") &&
+          look.imageAlt.length > 0,
+      ),
+    ),
+  );
   assert.ok(event.lookbookSkip.some((item) => /tuxedo/i.test(item)));
   assert.equal(event.showGames, true);
   assert.equal(event.gamesNote, "Games may change on the night.");
