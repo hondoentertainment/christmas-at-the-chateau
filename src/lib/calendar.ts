@@ -67,6 +67,7 @@ export function buildIcs(details: EventDetails): string {
     `${details.adultsOnlyLabel}. ${details.adultsOnlyNote}`,
     details.entranceNote,
     details.parkingNote,
+    details.photoShareLine,
   ]
     .filter((line) => line.trim().length > 0)
     .join("\n");

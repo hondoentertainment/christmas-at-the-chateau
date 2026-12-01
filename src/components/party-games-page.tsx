@@ -13,6 +13,7 @@ import {
 } from "@/components/theme-ornaments";
 import { bestDressed, games, gamesNote } from "@/config/party-games";
 import { event } from "@/config/event";
+import { PresenterLockup } from "@/components/presenter-lockup";
 import { invitationNavLinks } from "@/lib/invitation-nav";
 import { cn } from "@/lib/utils";
 
@@ -20,6 +21,7 @@ export function PartyGamesPage({ unlocked }: { unlocked: boolean }) {
   const links = invitationNavLinks({
     showLookbook: event.showLookbook,
     showGames: event.showGames,
+    showMenu: event.showMenu,
     homePrefix: "/",
   });
 
@@ -35,7 +37,11 @@ export function PartyGamesPage({ unlocked }: { unlocked: boolean }) {
           >
             <Crest className="h-16 w-16 sm:h-20 sm:w-20" />
           </Link>
-          <p className="mt-5 font-display text-xl text-ivory italic sm:text-2xl">
+          <PresenterLockup
+            className="mt-4 w-full max-w-sm"
+            imageClassName="max-h-12 sm:max-h-14"
+          />
+          <p className="mt-3 font-display text-xl text-ivory italic sm:text-2xl">
             {event.title}
           </p>
           <GarlandDivider className="mt-4 h-8 w-56 sm:h-10 sm:w-72" />

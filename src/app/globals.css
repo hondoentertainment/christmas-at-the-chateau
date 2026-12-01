@@ -276,6 +276,39 @@ html[data-page-hidden] :is(.snowflake, .crest-flake, .twinkle) {
   background-size: auto, 420px 420px;
 }
 
+.menu-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.55rem;
+  padding: 0 0.5rem;
+  border: 1px solid rgba(220, 196, 138, 0.7);
+  border-radius: 999px;
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  white-space: nowrap;
+  color: #f8f1e3;
+}
+
+.menu-badge-gf {
+  border-color: #dcc48a;
+  background: #dcc48a;
+  color: #0f2319;
+}
+
+.menu-badge-vegan {
+  border-color: #8fb89a;
+  color: #c8e0d0;
+}
+
+.menu-badge-not-gf,
+.menu-badge-not-vegan {
+  border-color: rgba(248, 241, 227, 0.55);
+  color: #f8f1e3;
+}
+
+
 @media (max-width: 639px) {
   body.rsvp-bar-open {
     overflow: hidden;
@@ -323,6 +356,13 @@ html[data-page-hidden] :is(.snowflake, .crest-flake, .twinkle) {
   .hero-overlay {
     display: none !important;
   }
+
+  .menu-badge {
+    border-color: #1a140c !important;
+    background: transparent !important;
+    color: #1a140c !important;
+  }
+
 
   article :is(header, section, div, li, footer, p, h1, h2, h3, h4, dt, dd, a, span) {
     background: transparent !important;

@@ -9,25 +9,28 @@ export const alt = siteDescription(event);
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-async function loadOgFonts() {
+async function loadOgAssets() {
   "use cache";
   cacheLife("max");
-  const [medium, italic] = await Promise.all([
+  const [medium, italic, lockup] = await Promise.all([
     readFile(join(process.cwd(), "src/fonts/CormorantGaramond-Medium.woff")),
     readFile(
       join(process.cwd(), "src/fonts/CormorantGaramond-MediumItalic.woff"),
     ),
+    readFile(join(process.cwd(), "public/theme/hondo-presents.png")),
   ]);
   return {
     medium: Buffer.from(medium).toString("base64"),
     italic: Buffer.from(italic).toString("base64"),
+    lockup: Buffer.from(lockup).toString("base64"),
   };
 }
 
 export default async function OpenGraphImage() {
-  const fonts = await loadOgFonts();
-  const medium = Buffer.from(fonts.medium, "base64");
-  const italic = Buffer.from(fonts.italic, "base64");
+  const assets = await loadOgAssets();
+  const medium = Buffer.from(assets.medium, "base64");
+  const italic = Buffer.from(assets.italic, "base64");
+  const lockupSrc = `data:image/png;base64,${assets.lockup}`;
 
   const timeLine = displayTime(event.time);
 
@@ -61,7 +64,7 @@ export default async function OpenGraphImage() {
               justifyContent: "center",
               background: "#143026",
               borderTop: "10px solid #7a2433",
-              padding: "36px 48px",
+              padding: "24px 40px",
             }}
           >
             <div
@@ -76,14 +79,28 @@ export default async function OpenGraphImage() {
             >
               {event.hostLine}
             </div>
+            {event.presenter.trim() ? (
+              <img
+                src={lockupSrc}
+                alt={event.presenter}
+                width={680}
+                height={183}
+                style={{
+                  marginTop: 18,
+                  width: 680,
+                  height: 183,
+                  objectFit: "contain",
+                }}
+              />
+            ) : null}
             <div
               style={{
                 display: "flex",
-                marginTop: 16,
+                marginTop: 8,
                 fontFamily: "Cormorant Garamond",
                 fontStyle: "italic",
                 fontWeight: 500,
-                fontSize: 48,
+                fontSize: 44,
                 lineHeight: 0.95,
                 textAlign: "center",
                 maxWidth: 920,

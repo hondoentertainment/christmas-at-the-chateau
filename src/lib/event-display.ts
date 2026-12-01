@@ -78,6 +78,14 @@ export function faqItems(details: EventDetails): FaqItem[] {
         .filter((line) => line.trim().length > 0)
         .join(" "),
     },
+    ...(details.photoShareLine.trim()
+      ? [
+          {
+            question: "How do I share photos?",
+            answer: details.photoShareLine,
+          },
+        ]
+      : []),
   ];
 }
 
@@ -87,4 +95,9 @@ export function siteDescription(details: EventDetails): string {
     ? `${details.dateLabel}, ${time}`
     : `${details.dateLabel}. ${TIME_COMING_SOON}`;
   return `${when} · ${details.locationName}, ${details.locationCity}. Festive cocktail attire. ${details.adultsOnlyLabel}. ${details.adultsOnlyNote}`;
+}
+
+/** Organization name from a presenter line such as "Hondo Entertainment Presents". */
+export function presenterOrganization(presenter: string): string {
+  return presenter.replace(/\s+Presents\s*$/i, "").trim();
 }

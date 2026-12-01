@@ -9,6 +9,7 @@ import {
   isUnfilled,
   partifulHref,
   faqItems,
+  presenterOrganization,
   siteDescription,
 } from "./event-display.ts";
 
@@ -129,4 +130,20 @@ test("the entrance note appears in arrival questions", () => {
   assert.equal(entrance?.answer, event.entranceNote);
   assert.match(parking?.answer ?? "", /just north of the PCC/);
   assert.match(parking?.answer ?? "", /garage entrances/);
+});
+
+test("the presenter line and photo hashtag ship in config", () => {
+  assert.equal(event.presenter, "Hondo Entertainment Presents");
+  assert.equal(presenterOrganization(event.presenter), "Hondo Entertainment");
+  assert.equal(presenterOrganization(""), "");
+  assert.equal(event.photoHashtag, "#christmasatchateau");
+  assert.equal(
+    event.photoShareLine,
+    "Share your photos with #christmasatchateau",
+  );
+  assert.match(event.photoHashtag, /^#christmasatchateau$/);
+  const share = faqItems(event).find(
+    (item) => item.question === "How do I share photos?",
+  );
+  assert.equal(share?.answer, event.photoShareLine);
 });

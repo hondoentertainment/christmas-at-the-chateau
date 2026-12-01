@@ -6,6 +6,7 @@ export type InvitationNavLink = {
 export function invitationNavLinks(options: {
   showLookbook: boolean;
   showGames: boolean;
+  showMenu?: boolean;
   /** Prefix same-page hashes, e.g. "/" so a hash becomes "/#lookbook". */
   homePrefix?: string;
 }): InvitationNavLink[] {
@@ -14,6 +15,7 @@ export function invitationNavLinks(options: {
 
   return [
     { href: hash("expect-heading"), label: "What to expect" },
+    ...(options.showMenu ? [{ href: hash("menu"), label: "Menu" }] : []),
     { href: hash("travel-heading"), label: "Directions" },
     ...(options.showLookbook
       ? [{ href: hash("lookbook"), label: "Lookbook" }]

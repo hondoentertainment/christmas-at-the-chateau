@@ -33,6 +33,7 @@ test("the shipped invite starts at 6:30pm Pacific and has no end", () => {
   assert.doesNotMatch(ics, /Best-dressed/i);
   assert.doesNotMatch(ics, /DTEND/);
   assert.doesNotMatch(ics, /VALUE=DATE/);
+  assert.match(ics, /Share your photos with #christmasatchateau/);
 });
 
 test("a configured time becomes a timed start and does not invent an end", () => {

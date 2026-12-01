@@ -1,9 +1,10 @@
 import { event } from "@/config/event";
-import { partifulHref } from "@/lib/event-display";
+import { partifulHref, presenterOrganization } from "@/lib/event-display";
 
 export function EventJsonLd() {
   const href = partifulHref(event.partifulUrl);
-  const organizerName = event.hostLine.replace(/^Hosted by\s+/i, "");
+  const hostName = event.hostLine.replace(/^Hosted by\s+/i, "");
+  const organization = presenterOrganization(event.presenter);
   const data: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Event",
@@ -20,10 +21,9 @@ export function EventJsonLd() {
         postalCode: "98115",
       },
     },
-    organizer: {
-      "@type": "Person",
-      name: organizerName,
-    },
+    organizer: organization
+      ? { "@type": "Organization", name: organization }
+      : { "@type": "Person", name: hostName },
   };
 
   if (href) {

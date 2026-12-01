@@ -6,6 +6,9 @@ import {
   InviteShell,
 } from "@/components/invite-shell";
 import { Lookbook } from "@/components/lookbook";
+import { PartyMenu } from "@/components/party-menu";
+import { PhotoHashtag } from "@/components/photo-hashtag";
+import { PresenterLockup } from "@/components/presenter-lockup";
 import { OpensInNewTab } from "@/components/opens-in-new-tab";
 import { RsvpControl } from "@/components/rsvp-control";
 import {
@@ -25,6 +28,7 @@ const sectionClass = "section-reveal mt-16 scroll-mt-16 sm:mt-20";
 const pageLinks = invitationNavLinks({
   showLookbook: event.showLookbook,
   showGames: event.showGames,
+  showMenu: event.showMenu,
 });
 
 export function Invitation() {
@@ -35,7 +39,11 @@ export function Invitation() {
       hero={
         <>
           <Crest className="h-20 w-20 sm:h-24 sm:w-24" />
-          <h1 className="mt-5 max-w-full text-balance font-display text-[2.15rem] leading-[0.95] font-medium text-ivory italic sm:text-6xl lg:text-7xl">
+          <PresenterLockup
+            className="mt-5 w-full max-w-md sm:max-w-lg"
+            imageClassName="max-h-16 sm:max-h-20"
+          />
+          <h1 className="mt-4 max-w-full text-balance font-display text-[2.15rem] leading-[0.95] font-medium text-ivory italic sm:text-6xl lg:text-7xl">
             {event.title}
           </h1>
           <p className="mt-5 font-display text-xl text-ivory italic sm:text-2xl">
@@ -152,6 +160,16 @@ export function Invitation() {
         </div>
       </section>
 
+      {event.showMenu ? (
+        <section
+          id="menu"
+          aria-labelledby="menu-heading"
+          className={sectionClass}
+        >
+          <PartyMenu credits={event.credits} />
+        </section>
+      ) : null}
+
       <section aria-labelledby="travel-heading" className={sectionClass}>
         <SectionHeading id="travel-heading" icon="directions">
           Directions
@@ -227,6 +245,9 @@ export function Invitation() {
         <SectionHeading id="gallery-heading" icon="gallery">
           Gallery
         </SectionHeading>
+        {event.photoShareLine.trim() ? (
+          <PhotoHashtag className="mx-auto mt-5 max-w-xl" />
+        ) : null}
         <div className="mt-6">
           <Gallery
             photos={event.gallery}

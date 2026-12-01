@@ -8,6 +8,8 @@ import {
   Crest,
   GarlandDivider,
 } from "@/components/theme-ornaments";
+import { PhotoHashtag } from "@/components/photo-hashtag";
+import { PresenterLockup } from "@/components/presenter-lockup";
 import { event } from "@/config/event";
 import type { InvitationNavLink } from "@/lib/invitation-nav";
 import { cn } from "@/lib/utils";
@@ -51,6 +53,10 @@ export function InviteShell({
               <footer className="mt-12 text-center">
                 <GarlandDivider className="mx-auto mb-6 h-10 w-full max-w-lg sm:h-12" />
                 <Crest className="mx-auto h-16 w-16" />
+                <PresenterLockup
+                  className="mx-auto mt-4 w-full max-w-xs"
+                  imageClassName="max-h-12"
+                />
                 <p className="mt-4 font-display text-2xl text-ivory italic">
                   {event.title}
                 </p>
@@ -58,6 +64,9 @@ export function InviteShell({
                 <p className="mt-1 text-sm text-ivory-dim">
                   {event.addressLine}
                 </p>
+                {event.photoHashtag.trim() ? (
+                  <PhotoHashtag className="mt-6" compact />
+                ) : null}
                 {footerExtra}
                 <div className="mt-6 flex justify-center">
                   <ShareButton />

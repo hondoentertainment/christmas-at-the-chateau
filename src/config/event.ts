@@ -69,6 +69,8 @@ export type LookbookGroup = {
 
 export type EventDetails = {
   title: string;
+  /** Display line, e.g. "Hondo Entertainment Presents". */
+  presenter: string;
   hostLine: string;
   dateLabel: string;
   time: string;
@@ -104,6 +106,8 @@ export type EventDetails = {
   showGames: boolean;
   /** Set false to hide the Lookbook nav link and section. */
   showLookbook: boolean;
+  /** Set false to hide the Menu nav link and section. */
+  showMenu: boolean;
   lookbookIntro: string;
   lookbookDo: string[];
   lookbookSkip: string[];
@@ -111,10 +115,14 @@ export type EventDetails = {
   gallery: GalleryPhoto[];
   galleryEmpty: string;
   galleryEmptyNote: string;
+  /** Guest photo hashtag, including the leading #. */
+  photoHashtag: string;
+  photoShareLine: string;
 };
 
 export const event: EventDetails = {
   title: "Christmas at the Chateau Holiday Party",
+  presenter: "Hondo Entertainment Presents",
   hostLine: "Hosted by Kyle Henderson",
   dateLabel: "Saturday, December 5, 2026",
   time: "6:30 p.m. PT",
@@ -163,6 +171,7 @@ export const event: EventDetails = {
     { role: "Decorations", name: "Tami" },
   ],
   showLookbook: true,
+  showMenu: true,
   lookbookIntro:
     "Outfit ideas for festive cocktail attire: suit jackets and dressy holiday wear.",
   lookbookDo: [
@@ -290,4 +299,6 @@ export const event: EventDetails = {
   gallery: [],
   galleryEmpty: "Photos from the night will appear here after December 5",
   galleryEmptyNote: "Photo booth shots will land here.",
+  photoHashtag: "#christmasatchateau",
+  photoShareLine: "Share your photos with #christmasatchateau",
 };
