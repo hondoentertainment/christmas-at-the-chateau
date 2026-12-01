@@ -1,6 +1,7 @@
 import { Countdown } from "@/components/countdown";
 import { ExpectCards } from "@/components/expect-cards";
 import { Gallery } from "@/components/gallery";
+import { Lookbook } from "@/components/lookbook";
 import { CrestSnow } from "@/components/snow";
 import { DiamondRule, Monogram } from "@/components/monogram";
 import { RsvpControl } from "@/components/rsvp-control";
@@ -11,6 +12,7 @@ import { displayTime, faqItems } from "@/lib/event-display";
 
 const pageLinks = [
   { href: "#expect-heading", label: "What to expect" },
+  ...(event.showLookbook ? [{ href: "#lookbook", label: "Lookbook" }] : []),
   ...(event.showGames ? [{ href: "#games", label: "Games" }] : []),
   { href: "#gallery-heading", label: "Gallery" },
   { href: "#travel-heading", label: "Directions" },
@@ -171,6 +173,27 @@ export function Invitation() {
                 </span>
               </p>
             </section>
+
+            {event.showLookbook ? (
+              <section
+                id="lookbook"
+                aria-labelledby="lookbook-heading"
+                className="mt-12 scroll-mt-8"
+              >
+                <h2
+                  id="lookbook-heading"
+                  className="text-center font-display text-4xl text-ivory italic"
+                >
+                  Lookbook
+                </h2>
+                <Lookbook
+                  intro={event.lookbookIntro}
+                  groups={event.lookbook}
+                  dos={event.lookbookDo}
+                  skips={event.lookbookSkip}
+                />
+              </section>
+            ) : null}
 
             {event.showGames ? (
               <section

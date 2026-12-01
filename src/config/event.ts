@@ -38,6 +38,33 @@ export type PartyGame = {
   when?: string;
 };
 
+export type LookbookMotif =
+  | "velvet-blazer"
+  | "pocket-square"
+  | "knit-trousers"
+  | "jacket-accent"
+  | "jewel-dress"
+  | "metallic"
+  | "jumpsuit"
+  | "separates";
+
+export type LookbookSwatch = {
+  name: string;
+  hex: string;
+};
+
+export type LookbookLook = {
+  title: string;
+  description: string;
+  motif: LookbookMotif;
+  swatches: LookbookSwatch[];
+};
+
+export type LookbookGroup = {
+  label: string;
+  looks: LookbookLook[];
+};
+
 export type EventDetails = {
   title: string;
   hostLine: string;
@@ -73,6 +100,12 @@ export type EventDetails = {
   showGames: boolean;
   gamesNote: string;
   games: PartyGame[];
+  /** Set false to hide the Lookbook nav link and section. */
+  showLookbook: boolean;
+  lookbookIntro: string;
+  lookbookDo: string[];
+  lookbookSkip: string[];
+  lookbook: LookbookGroup[];
   gallery: GalleryPhoto[];
   galleryEmpty: string;
   galleryEmptyNote: string;
@@ -119,6 +152,106 @@ export const event: EventDetails = {
     { id: "dancing", label: "Dancing" },
     { id: "photo-booth", label: "Photo booth" },
     { id: "surprise", label: "Maybe a surprise or two" },
+  ],
+  showLookbook: true,
+  lookbookIntro:
+    "Outfit ideas for festive cocktail attire: suit jackets and dressy holiday wear.",
+  lookbookDo: [
+    "Suit jackets",
+    "Dressy holiday wear",
+    "A festive accent, such as velvet, a jewel tone, or a little metallic",
+  ],
+  lookbookSkip: ["Tuxedos", "Full formalwear"],
+  lookbook: [
+    {
+      label: "For him",
+      looks: [
+        {
+          title: "Velvet blazer, open collar",
+          description:
+            "A velvet jacket worn with the collar open, in the dressy holiday range.",
+          motif: "velvet-blazer",
+          swatches: [
+            { name: "Burgundy", hex: "#7a2433" },
+            { name: "Ivory", hex: "#f6f1e6" },
+          ],
+        },
+        {
+          title: "Dark suit, festive pocket square",
+          description:
+            "A dark suit jacket with a festive pocket square, not a tuxedo.",
+          motif: "pocket-square",
+          swatches: [
+            { name: "Evergreen", hex: "#10241b" },
+            { name: "Gold", hex: "#d4bc7d" },
+          ],
+        },
+        {
+          title: "Knit and tailored trousers",
+          description: "A polished knit with tailored trousers.",
+          motif: "knit-trousers",
+          swatches: [
+            { name: "Pine", hex: "#1a3a2c" },
+            { name: "Ivory", hex: "#f6f1e6" },
+          ],
+        },
+        {
+          title: "Jacket with a metallic accent",
+          description:
+            "A suit jacket with a small metallic accent, such as a pocket square.",
+          motif: "jacket-accent",
+          swatches: [
+            { name: "Evergreen", hex: "#10241b" },
+            { name: "Gold", hex: "#d4bc7d" },
+            { name: "Burgundy", hex: "#7a2433" },
+          ],
+        },
+      ],
+    },
+    {
+      label: "For her",
+      looks: [
+        {
+          title: "Jewel-tone cocktail dress",
+          description: "A cocktail dress in a deep holiday color.",
+          motif: "jewel-dress",
+          swatches: [
+            { name: "Burgundy", hex: "#7a2433" },
+            { name: "Pine", hex: "#1a3a2c" },
+            { name: "Gold", hex: "#d4bc7d" },
+          ],
+        },
+        {
+          title: "Sequin or metallic accent",
+          description:
+            "Dressy holiday wear with a sequin or metallic accent, not full formalwear.",
+          motif: "metallic",
+          swatches: [
+            { name: "Evergreen", hex: "#10241b" },
+            { name: "Gold", hex: "#d4bc7d" },
+          ],
+        },
+        {
+          title: "Dressy jumpsuit",
+          description: "A tailored jumpsuit in a dark or jewel tone.",
+          motif: "jumpsuit",
+          swatches: [
+            { name: "Burgundy", hex: "#7a2433" },
+            { name: "Ivory", hex: "#f6f1e6" },
+          ],
+        },
+        {
+          title: "Dressy separates",
+          description: "A dressy top with tailored trousers or a skirt.",
+          motif: "separates",
+          swatches: [
+            { name: "Ivory", hex: "#f6f1e6" },
+            { name: "Evergreen", hex: "#10241b" },
+            { name: "Gold", hex: "#d4bc7d" },
+          ],
+        },
+      ],
+    },
   ],
   showGames: true,
   gamesNote: "Games may change on the night.",

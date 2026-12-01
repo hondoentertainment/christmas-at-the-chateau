@@ -17,6 +17,9 @@ Everything a guest can read lives in [`src/config/event.ts`](src/config/event.ts
 | `games` | Each card’s name, how to play, and optional `when` | Leave `when` blank unless a time is actually set |
 | `gamesNote` | The line under the Games heading | Currently “Games may change on the night.” |
 | `dressCode` | Shown under Dress code | The attire note |
+| `showLookbook` | `false` hides the Lookbook link and section | Turn the section off without deleting the looks |
+| `lookbook` | For him and For her groups | Each look’s title, one-line description, and swatches |
+| `lookbookDo` and `lookbookSkip` | The Do / Skip list | Keep it consistent with the dress code |
 | `adultsOnlyLabel` and `adultsOnlyNote` | The adults-only callout | Who the party is for |
 | `countdown.hour` and `countdown.minute` | `0` and `0` count down to the start of December 5 | Set a 24-hour clock time in Pacific time, such as `19` and `30` for 7:30 p.m. |
 | `addressLine` and `mapUrl` | The directions card | The street address and Google Maps link |

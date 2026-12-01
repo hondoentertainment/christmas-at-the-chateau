@@ -77,6 +77,17 @@ test("the shipped config uses the Partiful invite", () => {
     "Photos from the night will appear here after December 5",
   );
   assert.equal(event.expectCards.length, 6);
+  assert.equal(event.showLookbook, true);
+  assert.deepEqual(
+    event.lookbook.map((group) => group.label),
+    ["For him", "For her"],
+  );
+  assert.ok(
+    event.lookbook.every(
+      (group) => group.looks.length >= 3 && group.looks.length <= 4,
+    ),
+  );
+  assert.ok(event.lookbookSkip.some((item) => /tuxedo/i.test(item)));
   assert.equal(event.showGames, true);
   assert.equal(event.gamesNote, "Games may change on the night.");
   assert.ok(event.games.length >= 4 && event.games.length <= 5);
