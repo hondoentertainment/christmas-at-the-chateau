@@ -1,10 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { GamesUnlockRefresh } from "@/components/games-unlock-refresh";
-import {
-  InvitationNav,
-  InviteShell,
-} from "@/components/invite-shell";
+import { InvitationNav } from "@/components/invite-nav";
+import { InviteShell } from "@/components/invite-shell";
 import {
   Crest,
   GarlandDivider,
@@ -14,6 +12,7 @@ import {
 import { bestDressed, games, gamesNote } from "@/config/party-games";
 import { event } from "@/config/event";
 import { PresenterLockup } from "@/components/presenter-lockup";
+import { GAMES_UNLOCK_LABEL } from "@/lib/games-unlock";
 import { invitationNavLinks } from "@/lib/invitation-nav";
 import { cn } from "@/lib/utils";
 
@@ -22,6 +21,7 @@ export function PartyGamesPage({ unlocked }: { unlocked: boolean }) {
     showLookbook: event.showLookbook,
     showGames: event.showGames,
     showMenu: event.showMenu,
+    showGallery: event.gallery.length > 0,
     homePrefix: "/",
   });
 
@@ -83,11 +83,10 @@ function LockedGames() {
       </div>
       <p className="mx-auto mt-6 max-w-md border border-gold/70 bg-burgundy/70 px-5 py-6 text-center text-ivory">
         <span className="block font-display text-2xl leading-snug italic sm:text-3xl">
-          Games unlock on Saturday, Dec 5
+          {GAMES_UNLOCK_LABEL}
         </span>
         <span className="mt-3 block text-sm leading-relaxed text-ivory">
-          The party games and best-dressed vote will appear here on the morning
-          of the party.
+          The party games and best-dressed vote will appear here then.
         </span>
       </p>
       <GamesUnlockRefresh />

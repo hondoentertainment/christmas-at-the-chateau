@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { event } from "../config/event.ts";
+import { invitationNavLinks } from "./invitation-nav.ts";
+import { GAMES_UNLOCK_LABEL } from "./games-unlock.ts";
 import { bestDressed, games, gamesNote } from "../config/party-games.ts";
 import {
   INVITE_LINK_COMING_SOON,
@@ -76,8 +78,9 @@ test("the shipped config uses the Partiful invite", () => {
   assert.equal(event.addressLine, "427 NE 72nd St, Seattle, WA 98115");
   assert.equal(
     event.entranceNote,
-    "The party entrance is just north of the PCC (PCC Community Markets) entrance at Greenlake Village, 427 NE 72nd St.",
+    "The party entrance is just north of the PCC Community Markets entrance.",
   );
+  assert.doesNotMatch(event.entranceNote, /427|Greenlake Village/);
   assert.equal(event.gallery.length, 0);
   assert.equal(
     event.galleryEmpty,
@@ -127,8 +130,64 @@ test("the entrance note appears in arrival questions", () => {
   const entrance = items.find((item) => item.question === "Where is the entrance?");
   const parking = items.find((item) => item.question === "Where do I park?");
   assert.equal(entrance?.answer, event.entranceNote);
-  assert.match(parking?.answer ?? "", /just north of the PCC/);
-  assert.match(parking?.answer ?? "", /garage entrances/);
+  assert.doesNotMatch(entrance?.answer ?? "", /427 NE 72nd/);
+  assert.equal(parking?.answer, event.parkingNote);
+  assert.doesNotMatch(parking?.answer ?? "", /just north of the PCC/);
+  assert.match(parking?.answer ?? "", /Greenlake Village covered garage/);
+  assert.match(parking?.answer ?? "", /NE 71st St and NE 72nd St/);
+  assert.match(parking?.answer ?? "", /first 30 minutes free/);
+  assert.match(parking?.answer ?? "", /\$4\/1 hr/);
+  assert.match(parking?.answer ?? "", /\$7\/2 hr/);
+  assert.match(parking?.answer ?? "", /\$14\/4 hr/);
+  assert.match(parking?.answer ?? "", /\$18\/6 hr/);
+  assert.match(parking?.answer ?? "", /\$22\/10/);
+  assert.match(parking?.answer ?? "", /Saturday 10 a\.m\.–6 p\.m\./);
+  assert.match(parking?.answer ?? "", /After-hours entry and exit are not posted/);
+  assert.match(parking?.answer ?? "", /PCC validation covers 90 minutes with a purchase only/);
+  assert.match(parking?.answer ?? "", /2-hour paid parking 8 a\.m\.–8 p\.m\. Monday–Saturday/);
+  assert.match(parking?.answer ?? "", /free after 8 p\.m\./);
+  assert.match(parking?.answer ?? "", /RPZ 19/);
+  assert.match(parking?.answer ?? "", /weekdays only/);
+  assert.match(parking?.answer ?? "", /Roosevelt Link light rail station \(6501 12th Ave NE\)/);
+  assert.match(parking?.answer ?? "", /10-minute walk/);
+  assert.match(parking?.answer ?? "", /Metro Route 62/);
+  assert.match(parking?.answer ?? "", /NE Ravenna Blvd & Woodlawn Ave NE/);
+  assert.match(parking?.answer ?? "", /Drop off on NE 72nd St near the entrance/);
+  assert.match(parking?.answer ?? "", /3-minute passenger load zones/);
+  assert.match(parking?.answer ?? "", /disabled parking space on Woodlawn Ave NE at NE 72nd St/);
+  assert.doesNotMatch(
+    `${event.entranceNote} ${event.parkingNote} ${items.map((item) => item.answer).join(" ")}`,
+    /what to bring|end time|ends at/i,
+  );
+});
+
+test("games unlock copy matches midnight Pacific", () => {
+  assert.equal(GAMES_UNLOCK_LABEL, "Unlocks Saturday, Dec 5, at midnight PT");
+  const unlock = faqItems(event).find(
+    (item) => item.question === "When do the party games unlock?",
+  );
+  assert.equal(unlock?.answer, GAMES_UNLOCK_LABEL);
+});
+
+test("the mobile nav uses short labels and hides an empty gallery", () => {
+  const links = invitationNavLinks({
+    showLookbook: event.showLookbook,
+    showGames: event.showGames,
+    showMenu: event.showMenu,
+    showGallery: event.gallery.length > 0,
+  });
+  assert.deepEqual(
+    links.map((link) => link.shortLabel ?? link.label),
+    ["Expect", "Menu", "Directions", "Lookbook", "Games", "FAQ"],
+  );
+  assert.equal(links.some((link) => /gallery/i.test(link.label)), false);
+  const withPhotos = invitationNavLinks({
+    showLookbook: true,
+    showGames: true,
+    showMenu: true,
+    showGallery: true,
+  });
+  assert.ok(withPhotos.some((link) => link.label === "Gallery"));
 });
 
 test("the presenter line and photo hashtag ship in config", () => {

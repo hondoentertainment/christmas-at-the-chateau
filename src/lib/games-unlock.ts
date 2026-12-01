@@ -10,6 +10,10 @@
  */
 export const GAMES_UNLOCK_AT = "2026-12-05T08:00:00.000Z";
 
+/** Guest-facing unlock line. Matches midnight Pacific on Saturday, Dec 5. */
+export const GAMES_UNLOCK_LABEL =
+  "Unlocks Saturday, Dec 5, at midnight PT";
+
 export const GAMES_UNLOCK_MS = Date.parse(GAMES_UNLOCK_AT);
 
 export function allowGamesUnlockOverride(

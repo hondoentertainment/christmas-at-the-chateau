@@ -19,6 +19,8 @@ export function PresenterLockup({
         src="/theme/hondo-presents.svg"
         alt=""
         aria-hidden="true"
+        width={1600}
+        height={420}
         className={cn("mx-auto h-auto w-full", imageClassName)}
       />
       <span className="sr-only">{line}</span>

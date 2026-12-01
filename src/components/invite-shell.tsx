@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { CrestSnow } from "@/components/snow";
 import { ShareButton } from "@/components/share-button";
 import { StickyRsvp } from "@/components/sticky-rsvp";
@@ -11,7 +10,6 @@ import {
 import { PhotoHashtag } from "@/components/photo-hashtag";
 import { PresenterLockup } from "@/components/presenter-lockup";
 import { event } from "@/config/event";
-import type { InvitationNavLink } from "@/lib/invitation-nav";
 import { cn } from "@/lib/utils";
 
 export function InviteShell({
@@ -98,7 +96,8 @@ export function InviteHero({
         width={1536}
         height={864}
         priority
-        sizes="(max-width: 920px) 100vw, 920px"
+        fetchPriority="high"
+        sizes="(max-width: 920px) calc(100vw - 1.5rem), 920px"
         className="absolute inset-0 size-full object-cover print:hidden"
       />
       <div className="hero-overlay pointer-events-none absolute inset-0 print:hidden" aria-hidden="true" />
@@ -112,36 +111,5 @@ export function InviteHero({
         {children}
       </div>
     </div>
-  );
-}
-
-export function InvitationNav({
-  links,
-  currentHref,
-}: {
-  links: InvitationNavLink[];
-  currentHref?: string;
-}) {
-  return (
-    <nav
-      aria-label="Invitation"
-      className="sticky top-0 z-30 -mx-5 -mt-8 mb-8 border-y border-gold/30 bg-evergreen/95 px-2 py-1 backdrop-blur-sm print:hidden sm:-mx-10 sm:-mt-12 sm:mb-10 sm:px-4"
-    >
-      <div className="flex gap-x-1 overflow-x-auto sm:flex-wrap sm:justify-center [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {links.map((item) => {
-          const current = currentHref !== undefined && item.href === currentHref;
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={current ? "page" : undefined}
-              className="inline-flex min-h-10 shrink-0 items-center px-2 text-[0.62rem] tracking-[0.12em] whitespace-nowrap text-gold uppercase underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:min-h-11 sm:text-[0.68rem]"
-            >
-              {item.label}
-            </Link>
-          );
-        })}
-      </div>
-    </nav>
   );
 }

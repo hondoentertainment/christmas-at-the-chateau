@@ -5,13 +5,13 @@ import { PartyGamesPage } from "@/components/party-games-page";
 import { event } from "@/config/event";
 import {
   allowGamesUnlockOverride,
+  GAMES_UNLOCK_LABEL,
   resolveGamesUnlock,
 } from "@/lib/games-unlock";
 
 export const metadata: Metadata = {
   title: `Party Games — ${event.title}`,
-  description:
-    "Party games and the best-dressed vote unlock on Saturday, December 5, 2026.",
+  description: `Party games and the best-dressed vote. ${GAMES_UNLOCK_LABEL}.`,
 };
 
 /** Blocking/dynamic: the lock is decided on the server at request time. */

@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { PhotoLightbox, usePhotoLightbox } from "@/components/photo-lightbox";
 import { themeCardClass } from "@/components/theme-ornaments";
 import { cn } from "@/lib/utils";
 import type { LookbookGroup, LookbookLook, LookbookSwatch } from "@/config/event";
@@ -14,6 +17,18 @@ export function Lookbook({
   dos: string[];
   skips: string[];
 }) {
+  const photos = groups.flatMap((group) =>
+    group.looks.map((look) => ({
+      src: look.image,
+      alt: look.imageAlt,
+      width: 900,
+      height: 1200,
+    })),
+  );
+  const lightbox = usePhotoLightbox(photos);
+
+  let nextIndex = 0;
+
   return (
     <div>
       <p className="mx-auto mt-3 max-w-xl text-center text-sm leading-relaxed text-ivory-dim">
@@ -30,24 +45,35 @@ export function Lookbook({
               {group.label}
             </h3>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-              {group.looks.map((look) => (
-                <li
-                  key={look.title}
-                  className={cn("p-4 text-left", themeCardClass)}
-                >
-                  <LookArt look={look} />
-                  <h4 className="mt-4 font-display text-2xl leading-tight text-ivory italic">
-                    {look.title}
-                  </h4>
-                  <p className="mt-2 text-sm leading-relaxed text-ivory">
-                    {look.description}
-                  </p>
-                </li>
-              ))}
+              {group.looks.map((look) => {
+                const index = nextIndex;
+                nextIndex += 1;
+                return (
+                  <li
+                    key={look.title}
+                    className={cn("p-4 text-left", themeCardClass)}
+                  >
+                    <LookArt
+                      look={look}
+                      onOpen={() => lightbox.openFrom(index)}
+                      triggerRef={(node) => {
+                        lightbox.triggers.current[index] = node;
+                      }}
+                    />
+                    <h4 className="mt-4 font-display text-2xl leading-tight text-ivory italic">
+                      {look.title}
+                    </h4>
+                    <p className="mt-2 text-sm leading-relaxed text-ivory">
+                      {look.description}
+                    </p>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         ))}
       </div>
+      <PhotoLightbox {...lightbox} photos={photos} />
     </div>
   );
 }
@@ -67,19 +93,33 @@ function GuideList({ title, items }: { title: string; items: string[] }) {
   );
 }
 
-function LookArt({ look }: { look: LookbookLook }) {
+function LookArt({
+  look,
+  onOpen,
+  triggerRef,
+}: {
+  look: LookbookLook;
+  onOpen: () => void;
+  triggerRef: (node: HTMLButtonElement | null) => void;
+}) {
   return (
     <div>
-      <div className="overflow-hidden border border-gold/25 bg-evergreen/70">
+      <button
+        type="button"
+        ref={triggerRef}
+        onClick={onOpen}
+        className="block w-full overflow-hidden border border-gold/25 bg-evergreen/70 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+        aria-label={`View ${look.title}`}
+      >
         <Image
           src={look.image}
           alt={look.imageAlt}
           width={900}
           height={1200}
           className="aspect-[3/4] h-auto w-full object-cover"
-          sizes="(min-width: 640px) 22rem, calc(100vw - 4rem)"
+          sizes="(min-width: 640px) 22rem, calc(100vw - 6rem)"
         />
-      </div>
+      </button>
       <Swatches swatches={look.swatches} />
     </div>
   );

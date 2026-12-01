@@ -190,6 +190,60 @@ dialog.lightbox::backdrop {
   animation: twinkle 3.8s ease-in-out infinite;
 }
 
+
+.invite-nav-scroller {
+  scrollbar-width: thin;
+  scrollbar-color: #dcc48a rgba(15, 35, 25, 0.4);
+  padding-bottom: 0.2rem;
+}
+
+.invite-nav-scroller::-webkit-scrollbar {
+  height: 5px;
+}
+
+.invite-nav-scroller::-webkit-scrollbar-track {
+  background: rgba(220, 196, 138, 0.12);
+}
+
+.invite-nav-scroller::-webkit-scrollbar-thumb {
+  background: #dcc48a;
+}
+
+.invite-nav-wrap::before,
+.invite-nav-wrap::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  bottom: 5px;
+  width: 1.75rem;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.invite-nav-wrap::before {
+  left: 0;
+  background: linear-gradient(to right, rgb(15 35 25 / 0.95), transparent);
+}
+
+.invite-nav-wrap::after {
+  right: 0;
+  background: linear-gradient(to left, rgb(15 35 25 / 0.95), transparent);
+}
+
+.invite-nav-overflow-start::before,
+.invite-nav-overflow-end::after {
+  opacity: 1;
+}
+
+@media (min-width: 640px) {
+  .invite-nav-wrap::before,
+  .invite-nav-wrap::after {
+    content: none;
+  }
+}
+
 .invite-heading {
   text-wrap: balance;
 }

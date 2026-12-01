@@ -1,10 +1,9 @@
 import { Countdown } from "@/components/countdown";
 import { ExpectCards } from "@/components/expect-cards";
 import { Gallery } from "@/components/gallery";
-import {
-  InvitationNav,
-  InviteShell,
-} from "@/components/invite-shell";
+import { InvitationNav } from "@/components/invite-nav";
+import { InviteShell } from "@/components/invite-shell";
+import { ParkingNotes } from "@/components/parking-notes";
 import { Lookbook } from "@/components/lookbook";
 import { PartyMenu } from "@/components/party-menu";
 import { PhotoHashtag } from "@/components/photo-hashtag";
@@ -20,8 +19,10 @@ import {
 import { Button } from "@/components/ui/button";
 import { event } from "@/config/event";
 import { displayTime, faqItems } from "@/lib/event-display";
+import { GAMES_UNLOCK_LABEL } from "@/lib/games-unlock";
 import { invitationNavLinks } from "@/lib/invitation-nav";
 import { cn } from "@/lib/utils";
+import Link from "next/link";
 
 const sectionClass = "section-reveal mt-16 scroll-mt-16 sm:mt-20";
 
@@ -29,6 +30,7 @@ const pageLinks = invitationNavLinks({
   showLookbook: event.showLookbook,
   showGames: event.showGames,
   showMenu: event.showMenu,
+  showGallery: event.gallery.length > 0,
 });
 
 export function Invitation() {
@@ -48,6 +50,14 @@ export function Invitation() {
           </h1>
           <p className="mt-5 font-display text-xl text-ivory italic sm:text-2xl">
             {event.dateLabel}
+          </p>
+          {event.time.trim() ? (
+            <p className="mt-2 text-sm tracking-wide text-gold sm:text-base">
+              {displayTime(event.time)}
+            </p>
+          ) : null}
+          <p className="mt-1 font-display text-lg text-ivory-dim italic sm:text-xl">
+            {event.locationName}
           </p>
           <GarlandDivider className="mt-4 h-8 w-56 sm:h-10 sm:w-72" />
         </>
@@ -189,7 +199,9 @@ export function Invitation() {
               {event.entranceNote}
             </p>
           ) : null}
-          {event.parkingNote.trim() ? (
+          {event.parkingSections.length > 0 ? (
+            <ParkingNotes sections={event.parkingSections} />
+          ) : event.parkingNote.trim() ? (
             <p className="mt-3 text-sm leading-relaxed text-ivory-dim">
               {event.parkingNote}
             </p>
@@ -241,6 +253,22 @@ export function Invitation() {
         </span>
       </p>
 
+      {event.showGames ? (
+        <p className={cn("mx-auto mt-8 max-w-xl px-5 py-5 text-center", themeCardClass)}>
+          <Link
+            href="/games"
+            className="block rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+          >
+            <span className="block text-[0.68rem] tracking-[0.22em] text-gold uppercase">
+              Games
+            </span>
+            <span className="mt-2 block font-display text-xl leading-snug text-ivory italic sm:text-2xl">
+              {GAMES_UNLOCK_LABEL}
+            </span>
+          </Link>
+        </p>
+      ) : null}
+
       <section aria-labelledby="gallery-heading" className={sectionClass}>
         <SectionHeading id="gallery-heading" icon="gallery">
           Gallery
@@ -282,6 +310,8 @@ export function Invitation() {
                     </a>
                     .
                   </>
+                ) : item.id === "parking" ? (
+                  <ParkingNotes sections={event.parkingSections} compact />
                 ) : (
                   item.answer
                 )}

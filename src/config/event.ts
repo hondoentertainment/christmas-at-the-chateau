@@ -38,6 +38,18 @@ export type Credit = {
   cardId?: ExpectCard["id"];
 };
 
+export type ParkingSection = {
+  title: string;
+  body: string;
+};
+
+export function formatParkingNote(sections: ParkingSection[]): string {
+  return sections
+    .map((section) => `${section.title}: ${section.body}`)
+    .filter((line) => line.trim().length > 0)
+    .join(" ");
+}
+
 export type LookbookMotif =
   | "velvet-blazer"
   | "pocket-square"
@@ -91,6 +103,7 @@ export type EventDetails = {
   mapLabel: string;
   entranceNote: string;
   parkingNote: string;
+  parkingSections: ParkingSection[];
   partifulUrl: string;
   rsvpLabel: string;
   rsvpChannel: string;
@@ -119,6 +132,25 @@ export type EventDetails = {
   photoShareLine: string;
 };
 
+export const parkingSections: ParkingSection[] = [
+  {
+    title: "Garage",
+    body: "Park in the Greenlake Village covered garage. Entrances are on NE 71st St and NE 72nd St. Posted rates: first 30 minutes free, then $4/1 hr, $7/2 hr, $14/4 hr, $18/6 hr, and $22/10–24 hr. An attendant is on duty Saturday 10 a.m.–6 p.m. After-hours entry and exit are not posted, so have a backup plan. PCC validation covers 90 minutes with a purchase only.",
+  },
+  {
+    title: "Street",
+    body: "Blocks around the building are 2-hour paid parking 8 a.m.–8 p.m. Monday–Saturday, and free after 8 p.m. Please read the signs. RPZ 19 blocks a few blocks east are restricted weekdays only.",
+  },
+  {
+    title: "Transit and rides",
+    body: "Roosevelt Link light rail station (6501 12th Ave NE) is about a 10-minute walk. Metro Route 62 stops at NE Ravenna Blvd & Woodlawn Ave NE. Drop off on NE 72nd St near the entrance; there are 3-minute passenger load zones there.",
+  },
+  {
+    title: "Accessible parking",
+    body: "There is a disabled parking space on Woodlawn Ave NE at NE 72nd St.",
+  },
+];
+
 export const event: EventDetails = {
   title: "Christmas at the Chateau Holiday Party",
   presenter: "Hondo Entertainment Presents",
@@ -142,9 +174,9 @@ export const event: EventDetails = {
     "https://www.google.com/maps/search/?api=1&query=Greenlake+Village+427+NE+72nd+St+Seattle+WA+98115",
   mapLabel: "Google Maps",
   entranceNote:
-    "The party entrance is just north of the PCC (PCC Community Markets) entrance at Greenlake Village, 427 NE 72nd St.",
-  parkingNote:
-    "Greenlake Village has garage entrances on NE 71st St and NE 72nd St.",
+    "The party entrance is just north of the PCC Community Markets entrance.",
+  parkingSections,
+  parkingNote: formatParkingNote(parkingSections),
   partifulUrl: "https://partiful.com/e/GMNqMqFve1woi5W6H1qa?c=HOqqKsB4",
   rsvpLabel: "RSVP on Partiful",
   rsvpChannel: "Through Partiful",

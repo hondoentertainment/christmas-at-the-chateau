@@ -29,7 +29,7 @@ Leave `countdown.timeZone` as `America/Los_Angeles`. Do not add guest names.
 
 ## Party Games
 
-Games and the best-dressed vote are on the [Party Games](/games) tab, not the home page. The lookbook stays on the invitation. Before Saturday, December 5, 2026 at midnight Pacific time (`2026-12-05T08:00:00Z`), `/games` shows “Games unlock on Saturday, Dec 5” and does not include the game list. The page is rendered on the server at request time, so it unlocks on its own after that instant with no redeploy.
+Games and the best-dressed vote are on the [Party Games](/games) tab, not the home page. The lookbook stays on the invitation. Before Saturday, December 5, 2026 at midnight Pacific time (`2026-12-05T08:00:00Z`), `/games` shows “Unlocks Saturday, Dec 5, at midnight PT” and does not include the game list. The page is rendered on the server at request time, so it unlocks on its own after that instant with no redeploy.
 
 The list itself is in [`src/config/party-games.ts`](src/config/party-games.ts). In preview or local development only, you can force the page open or closed with `GAMES_UNLOCK_MODE=unlocked` or `locked`, or by opening `/games?games=unlock` or `/games?games=lock`. Production ignores those overrides.
 
