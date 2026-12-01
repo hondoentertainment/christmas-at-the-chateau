@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { cacheLife } from "next/cache";
 import { ImageResponse } from "next/og";
 import { event } from "@/config/event";
 import { displayTime, siteDescription } from "@/lib/event-display";
@@ -10,6 +11,7 @@ export const contentType = "image/png";
 
 async function loadOgFonts() {
   "use cache";
+  cacheLife("max");
   const [medium, italic] = await Promise.all([
     readFile(join(process.cwd(), "src/fonts/CormorantGaramond-Medium.woff")),
     readFile(
@@ -65,10 +67,11 @@ export default async function OpenGraphImage() {
             <div
               style={{
                 display: "flex",
-                letterSpacing: "0.28em",
-                fontSize: 20,
+                letterSpacing: "0.08em",
+                fontSize: 22,
                 color: "#d4bc7d",
-                textTransform: "uppercase",
+                fontFamily: "Cormorant Garamond",
+                fontStyle: "italic",
               }}
             >
               {event.hostLine}
@@ -76,11 +79,11 @@ export default async function OpenGraphImage() {
             <div
               style={{
                 display: "flex",
-                marginTop: 28,
+                marginTop: 16,
                 fontFamily: "Cormorant Garamond",
                 fontStyle: "italic",
                 fontWeight: 500,
-                fontSize: 60,
+                fontSize: 48,
                 lineHeight: 0.95,
                 textAlign: "center",
                 maxWidth: 920,
@@ -94,8 +97,8 @@ export default async function OpenGraphImage() {
                 width: 120,
                 height: 1,
                 background: "#d4bc7d",
-                marginTop: 28,
-                marginBottom: 28,
+                marginTop: 16,
+                marginBottom: 16,
               }}
             />
             <div
@@ -121,8 +124,28 @@ export default async function OpenGraphImage() {
             <div
               style={{
                 display: "flex",
-                marginTop: 18,
-                fontSize: 24,
+                marginTop: 10,
+                fontSize: 22,
+                color: "#f6f1e6",
+              }}
+            >
+              Festive cocktail attire
+            </div>
+            <div
+              style={{
+                display: "flex",
+                marginTop: 6,
+                fontSize: 22,
+                color: "#d4bc7d",
+              }}
+            >
+              {event.adultsOnlyLabel}. {event.adultsOnlyNote}
+            </div>
+            <div
+              style={{
+                display: "flex",
+                marginTop: 14,
+                fontSize: 22,
                 color: "#e7dfd0",
               }}
             >

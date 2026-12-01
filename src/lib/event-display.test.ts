@@ -58,6 +58,7 @@ test("the shipped config uses the Partiful invite", () => {
   assert.equal(event.countdown.minute, 30);
   assert.match(siteDescription(event), /6:30 p\.m\. PT/);
   assert.match(siteDescription(event), /Greenlake Village, Seattle/);
+  assert.match(siteDescription(event), /Festive cocktail attire/);
   assert.match(siteDescription(event), /Adults only/);
   assert.match(siteDescription(event), /children and pets/);
   assert.doesNotMatch(siteDescription(event), /70 guests|unit|room|guest name/i);

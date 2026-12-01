@@ -1,3 +1,4 @@
+import { OpensInNewTab } from "@/components/opens-in-new-tab";
 import { Button } from "@/components/ui/button";
 import { event } from "@/config/event";
 import { INVITE_LINK_COMING_SOON, partifulHref } from "@/lib/event-display";
@@ -29,6 +30,7 @@ export function RsvpControl() {
       }
     >
       {event.rsvpLabel}
+      <OpensInNewTab />
     </Button>
   );
 }

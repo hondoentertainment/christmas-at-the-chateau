@@ -60,8 +60,11 @@ export function buildIcs(details: EventDetails): string {
     details.activities,
     `${details.dressCodeLabel}: ${details.dressCode}`,
     `${details.adultsOnlyLabel}. ${details.adultsOnlyNote}`,
+    details.showGames ? details.gamesNote : "",
     details.parkingNote,
-  ].join("\n");
+  ]
+    .filter((line) => line.trim().length > 0)
+    .join("\n");
 
   const lines = [
     "BEGIN:VCALENDAR",

@@ -73,5 +73,5 @@ export function siteDescription(details: EventDetails): string {
   const when = time
     ? `${details.dateLabel}, ${time}`
     : `${details.dateLabel}. ${TIME_COMING_SOON}`;
-  return `${when} · ${details.locationName}, ${details.locationCity}. ${details.adultsOnlyLabel}. ${details.adultsOnlyNote}`;
+  return `${when} · ${details.locationName}, ${details.locationCity}. Festive cocktail attire. ${details.adultsOnlyLabel}. ${details.adultsOnlyNote}`;
 }

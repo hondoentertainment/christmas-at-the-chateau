@@ -26,6 +26,7 @@ test("the calendar is all-day on December 5 while the time is unset", () => {
 test("the shipped invite starts at 6:30pm Pacific and has no end", () => {
   const ics = unfold(buildIcs(event));
   assert.match(ics, /DTSTART:20261206T023000Z/);
+  assert.match(ics, /Games may change on the night/);
   assert.doesNotMatch(ics, /DTEND/);
   assert.doesNotMatch(ics, /VALUE=DATE/);
 });

@@ -4,7 +4,9 @@ import { Gallery } from "@/components/gallery";
 import { Lookbook } from "@/components/lookbook";
 import { CrestSnow } from "@/components/snow";
 import { DiamondRule, Monogram } from "@/components/monogram";
+import { OpensInNewTab } from "@/components/opens-in-new-tab";
 import { RsvpControl } from "@/components/rsvp-control";
+import { StickyRsvp } from "@/components/sticky-rsvp";
 import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { event } from "@/config/event";
@@ -12,10 +14,10 @@ import { displayTime, faqItems } from "@/lib/event-display";
 
 const pageLinks = [
   { href: "#expect-heading", label: "What to expect" },
+  { href: "#travel-heading", label: "Directions" },
   ...(event.showLookbook ? [{ href: "#lookbook", label: "Lookbook" }] : []),
   ...(event.showGames ? [{ href: "#games", label: "Games" }] : []),
   { href: "#gallery-heading", label: "Gallery" },
-  { href: "#travel-heading", label: "Directions" },
   { href: "#faq-heading", label: "Questions" },
 ];
 
@@ -23,11 +25,14 @@ export function Invitation() {
   const room = event.room.trim();
 
   return (
-    <main className="relative z-10 mx-auto w-full max-w-[920px] px-3 py-6 sm:px-6 sm:py-12 lg:py-16">
+    <main
+      id="content"
+      className="relative z-10 mx-auto w-full max-w-[920px] px-3 py-6 pb-24 sm:px-6 sm:py-12 sm:pb-12 lg:py-16"
+    >
       <article className="border border-gold/70 bg-evergreen shadow-[0_30px_80px_rgba(0,0,0,0.35)]">
         <div className="m-1.5 border border-gold/35 sm:m-2.5">
           <header className="bg-burgundy px-5 py-4 text-center sm:px-8">
-            <p className="text-balance text-[0.68rem] tracking-[0.16em] text-ivory uppercase sm:text-xs sm:tracking-[0.28em]">
+            <p className="text-balance font-display text-lg text-ivory italic sm:text-xl">
               {event.hostLine}
             </p>
             <span
@@ -63,21 +68,23 @@ export function Invitation() {
               <p className="mt-5 font-display text-xl text-ivory italic sm:text-2xl">
                 {event.dateLabel}
               </p>
-              <nav
-                aria-label="On this page"
-                className="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-1"
-              >
+            </div>
+            <nav
+              aria-label="On this page"
+              className="sticky top-0 z-30 -mx-5 mt-6 border-y border-gold/30 bg-[#10241b]/95 px-2 py-1 backdrop-blur-sm sm:-mx-10 sm:px-4"
+            >
+              <div className="flex gap-x-1 overflow-x-auto sm:flex-wrap sm:justify-center [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {pageLinks.map((item) => (
                   <a
                     key={item.href}
                     href={item.href}
-                    className="inline-flex min-h-11 items-center px-1 text-[0.68rem] tracking-[0.14em] text-gold uppercase underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                    className="inline-flex min-h-10 shrink-0 items-center px-2 text-[0.62rem] tracking-[0.12em] whitespace-nowrap text-gold uppercase underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:min-h-11 sm:text-[0.68rem]"
                   >
                     {item.label}
                   </a>
                 ))}
-              </nav>
-            </div>
+              </div>
+            </nav>
 
             <div className="mt-8">
               <Countdown />
@@ -131,7 +138,7 @@ export function Invitation() {
                   ) : null}
                 </div>
 
-                <div>
+                <div id="hero-rsvp">
                   <h3 className="text-[0.68rem] tracking-[0.22em] text-gold uppercase">
                     RSVP
                   </h3>
@@ -145,7 +152,7 @@ export function Invitation() {
               </div>
             </section>
 
-            <section aria-labelledby="expect-heading" className="mt-12 scroll-mt-8">
+            <section aria-labelledby="expect-heading" className="mt-12 scroll-mt-16">
               <h2
                 id="expect-heading"
                 className="text-center font-display text-4xl text-ivory italic"
@@ -166,91 +173,7 @@ export function Invitation() {
               </div>
             </section>
 
-            {event.showLookbook ? (
-              <section
-                id="lookbook"
-                aria-labelledby="lookbook-heading"
-                className="mt-12 scroll-mt-8"
-              >
-                <h2
-                  id="lookbook-heading"
-                  className="text-center font-display text-4xl text-ivory italic"
-                >
-                  Lookbook
-                </h2>
-                <Lookbook
-                  intro={event.lookbookIntro}
-                  groups={event.lookbook}
-                  dos={event.lookbookDo}
-                  skips={event.lookbookSkip}
-                />
-              </section>
-            ) : null}
-
-            <p className="mx-auto mt-8 max-w-xl border border-gold/70 bg-burgundy/70 px-5 py-4 text-center text-ivory">
-              <span className="block text-[0.68rem] tracking-[0.22em] text-gold uppercase">
-                {event.adultsOnlyLabel}
-              </span>
-              <span className="mt-2 block text-sm leading-relaxed">
-                {event.adultsOnlyNote}
-              </span>
-            </p>
-
-            {event.showGames ? (
-              <section
-                id="games"
-                aria-labelledby="games-heading"
-                className="mt-12 scroll-mt-8"
-              >
-                <h2
-                  id="games-heading"
-                  className="text-center font-display text-4xl text-ivory italic"
-                >
-                  Games
-                </h2>
-                <p className="mx-auto mt-3 max-w-md text-center text-sm leading-relaxed text-ivory-dim">
-                  {event.gamesNote}
-                </p>
-                <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-                  {event.games.map((game) => (
-                    <li
-                      key={game.name}
-                      className="border border-gold/35 bg-black/15 p-5 text-left"
-                    >
-                      <h3 className="font-display text-2xl leading-tight text-ivory italic">
-                        {game.name}
-                      </h3>
-                      {game.when?.trim() ? (
-                        <p className="mt-2 text-[0.68rem] tracking-[0.18em] text-gold uppercase">
-                          {game.when.trim()}
-                        </p>
-                      ) : null}
-                      <p className="mt-3 text-sm leading-relaxed text-ivory">
-                        {game.howToPlay}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ) : null}
-
-            <section aria-labelledby="gallery-heading" className="mt-12 scroll-mt-8">
-              <h2
-                id="gallery-heading"
-                className="text-center font-display text-4xl text-ivory italic"
-              >
-                Gallery
-              </h2>
-              <div className="mt-6">
-                <Gallery
-                  photos={event.gallery}
-                  emptyTitle={event.galleryEmpty}
-                  emptyNote={event.galleryEmptyNote}
-                />
-              </div>
-            </section>
-
-            <section aria-labelledby="travel-heading" className="mt-12 scroll-mt-8">
+            <section aria-labelledby="travel-heading" className="mt-12 scroll-mt-16">
               <h2
                 id="travel-heading"
                 className="text-center font-display text-4xl text-ivory italic"
@@ -284,12 +207,97 @@ export function Invitation() {
                     }
                   >
                     {event.mapLabel}
+                    <OpensInNewTab />
                   </Button>
                 </div>
               </div>
             </section>
 
-            <section aria-labelledby="faq-heading" className="mt-12 scroll-mt-8">
+            {event.showLookbook ? (
+              <section
+                id="lookbook"
+                aria-labelledby="lookbook-heading"
+                className="mt-12 scroll-mt-16"
+              >
+                <h2
+                  id="lookbook-heading"
+                  className="text-center font-display text-4xl text-ivory italic"
+                >
+                  Lookbook
+                </h2>
+                <Lookbook
+                  intro={event.lookbookIntro}
+                  groups={event.lookbook}
+                  dos={event.lookbookDo}
+                  skips={event.lookbookSkip}
+                />
+              </section>
+            ) : null}
+
+            <p className="mx-auto mt-8 max-w-xl border border-gold/70 bg-burgundy/70 px-5 py-4 text-center text-ivory">
+              <span className="block text-[0.68rem] tracking-[0.22em] text-gold uppercase">
+                {event.adultsOnlyLabel}
+              </span>
+              <span className="mt-2 block text-sm leading-relaxed">
+                {event.adultsOnlyNote}
+              </span>
+            </p>
+
+            {event.showGames ? (
+              <section
+                id="games"
+                aria-labelledby="games-heading"
+                className="mt-12 scroll-mt-16"
+              >
+                <h2
+                  id="games-heading"
+                  className="text-center font-display text-4xl text-ivory italic"
+                >
+                  Games
+                </h2>
+                <p className="mx-auto mt-3 max-w-md text-center text-sm leading-relaxed text-ivory-dim">
+                  {event.gamesNote}
+                </p>
+                <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+                  {event.games.map((game) => (
+                    <li
+                      key={game.name}
+                      className="border border-gold/35 bg-black/15 p-5 text-left"
+                    >
+                      <h3 className="font-display text-2xl leading-tight text-ivory italic">
+                        {game.name}
+                      </h3>
+                      {game.when?.trim() ? (
+                        <p className="mt-2 text-[0.68rem] tracking-[0.18em] text-gold uppercase">
+                          {game.when.trim()}
+                        </p>
+                      ) : null}
+                      <p className="mt-3 text-sm leading-relaxed text-ivory">
+                        {game.howToPlay}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
+
+            <section aria-labelledby="gallery-heading" className="mt-12 scroll-mt-16">
+              <h2
+                id="gallery-heading"
+                className="text-center font-display text-4xl text-ivory italic"
+              >
+                Gallery
+              </h2>
+              <div className="mt-6">
+                <Gallery
+                  photos={event.gallery}
+                  emptyTitle={event.galleryEmpty}
+                  emptyNote={event.galleryEmptyNote}
+                />
+              </div>
+            </section>
+
+            <section aria-labelledby="faq-heading" className="mt-12 scroll-mt-16">
               <h2
                 id="faq-heading"
                 className="text-center font-display text-4xl text-ivory italic"
@@ -313,6 +321,7 @@ export function Invitation() {
                             className="underline decoration-gold/70 underline-offset-4"
                           >
                             Partiful
+                            <OpensInNewTab />
                           </a>
                           .
                         </>
@@ -350,6 +359,7 @@ export function Invitation() {
                 <ShareButton />
               </div>
             </footer>
+            <StickyRsvp />
             </div>
           </div>
         </div>

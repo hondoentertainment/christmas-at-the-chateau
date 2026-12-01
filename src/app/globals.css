@@ -187,6 +187,17 @@ dialog.lightbox::backdrop {
   animation: twinkle 3.8s ease-in-out infinite;
 }
 
+@media (max-width: 639px) {
+  body.rsvp-bar-open {
+    overflow: hidden;
+  }
+
+  body.rsvp-bar-open #page-scroll {
+    height: calc(100dvh - 5.5rem);
+    overflow-y: auto;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .snowflake,
   .crest-flake {
