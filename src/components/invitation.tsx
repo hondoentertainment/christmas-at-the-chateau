@@ -139,6 +139,11 @@ export function Invitation() {
                   {room ? (
                     <p className="mt-2 text-sm text-ivory">{room}</p>
                   ) : null}
+                  {event.entranceNote.trim() ? (
+                    <p className="mt-3 text-sm leading-relaxed text-ivory">
+                      {event.entranceNote}
+                    </p>
+                  ) : null}
                 </div>
 
                 <div id="hero-rsvp">
@@ -187,9 +192,16 @@ export function Invitation() {
                 <p className="mt-1 text-sm leading-relaxed text-ivory-dim">
                   {event.locationArea}
                 </p>
-                <p className="mt-4 border-l border-gold/70 pl-4 text-sm leading-relaxed text-ivory">
-                  {event.parkingNote}
-                </p>
+                {event.entranceNote.trim() ? (
+                  <p className="mt-4 border-l border-gold/70 pl-4 text-sm leading-relaxed text-ivory">
+                    {event.entranceNote}
+                  </p>
+                ) : null}
+                {event.parkingNote.trim() ? (
+                  <p className="mt-3 text-sm leading-relaxed text-ivory-dim">
+                    {event.parkingNote}
+                  </p>
+                ) : null}
                 <div className="mt-5">
                   <Button
                     nativeButton={false}

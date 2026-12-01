@@ -19,6 +19,7 @@ test("the calendar is all-day on December 5 while the time is unset", () => {
   assert.match(ics, /DTEND;VALUE=DATE:20261206/);
   assert.doesNotMatch(ics, /DTSTART:\d{8}T/);
   assert.match(ics, /427 NE 72nd St/);
+  assert.match(ics, /just north of the PCC \(PCC Community Markets\) entrance/);
   assert.match(ics, /Greenlake Village has garage entrances/);
   assert.doesNotMatch(ics, /TBD|7:00|19:00/i);
 });
@@ -26,6 +27,8 @@ test("the calendar is all-day on December 5 while the time is unset", () => {
 test("the shipped invite starts at 6:30pm Pacific and has no end", () => {
   const ics = unfold(buildIcs(event));
   assert.match(ics, /DTSTART:20261206T023000Z/);
+  assert.match(ics, /LOCATION:.*just north of the PCC/);
+  assert.match(ics, /DESCRIPTION:.*just north of the PCC/);
   assert.doesNotMatch(ics, /Games may change on the night/);
   assert.doesNotMatch(ics, /Best-dressed/i);
   assert.doesNotMatch(ics, /DTEND/);

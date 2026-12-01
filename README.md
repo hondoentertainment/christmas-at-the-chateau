@@ -22,6 +22,7 @@ Everything a guest can read lives in [`src/config/event.ts`](src/config/event.ts
 | `adultsOnlyLabel` and `adultsOnlyNote` | The adults-only callout | Who the party is for |
 | `countdown.hour` and `countdown.minute` | `0` and `0` count down to the start of December 5 | Set a 24-hour clock time in Pacific time, such as `19` and `30` for 7:30 p.m. |
 | `addressLine` and `mapUrl` | The directions card | The street address and Google Maps link |
+| `entranceNote` | The Where block, Directions, calendar, and entrance/parking questions | Where guests enter |
 | `gallery` | Empty until photos are added | One entry per photo, with alt text |
 
 Leave `countdown.timeZone` as `America/Los_Angeles`. Do not add guest names.

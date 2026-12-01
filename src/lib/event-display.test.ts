@@ -8,6 +8,7 @@ import {
   displayTime,
   isUnfilled,
   partifulHref,
+  faqItems,
   siteDescription,
 } from "./event-display.ts";
 
@@ -73,6 +74,10 @@ test("the shipped config uses the Partiful invite", () => {
   assert.match(event.activities, /photo booth/);
   assert.match(event.adultsOnlyNote, /children and pets/);
   assert.equal(event.addressLine, "427 NE 72nd St, Seattle, WA 98115");
+  assert.equal(
+    event.entranceNote,
+    "The party entrance is just north of the PCC (PCC Community Markets) entrance at Greenlake Village, 427 NE 72nd St.",
+  );
   assert.equal(event.gallery.length, 0);
   assert.equal(
     event.galleryEmpty,
@@ -115,4 +120,13 @@ test("the shipped config uses the Partiful invite", () => {
     games.map((game) => `${game.name} ${game.howToPlay}`).join(" "),
     /prize|team|confirmed|^\s*\d{1,2}:\d{2}/i,
   );
+});
+
+test("the entrance note appears in arrival questions", () => {
+  const items = faqItems(event);
+  const entrance = items.find((item) => item.question === "Where is the entrance?");
+  const parking = items.find((item) => item.question === "Where do I park?");
+  assert.equal(entrance?.answer, event.entranceNote);
+  assert.match(parking?.answer ?? "", /just north of the PCC/);
+  assert.match(parking?.answer ?? "", /garage entrances/);
 });

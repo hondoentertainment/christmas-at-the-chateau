@@ -88,6 +88,7 @@ export type EventDetails = {
   room: string;
   mapUrl: string;
   mapLabel: string;
+  entranceNote: string;
   parkingNote: string;
   partifulUrl: string;
   rsvpLabel: string;
@@ -134,6 +135,8 @@ export const event: EventDetails = {
   mapUrl:
     "https://www.google.com/maps/search/?api=1&query=Greenlake+Village+427+NE+72nd+St+Seattle+WA+98115",
   mapLabel: "Google Maps",
+  entranceNote:
+    "The party entrance is just north of the PCC (PCC Community Markets) entrance at Greenlake Village, 427 NE 72nd St.",
   parkingNote:
     "Greenlake Village has garage entrances on NE 71st St and NE 72nd St.",
   partifulUrl: "https://partiful.com/e/GMNqMqFve1woi5W6H1qa?c=HOqqKsB4",

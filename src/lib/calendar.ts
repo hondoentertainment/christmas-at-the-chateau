@@ -55,11 +55,17 @@ export function buildIcs(details: EventDetails): string {
         `DTEND;VALUE=DATE:${nextDate(year, month, day)}`,
       ].join("\r\n");
 
-  const location = `${details.locationName}, ${details.addressLine}`;
+  const location = [
+    `${details.locationName}, ${details.addressLine}`,
+    details.entranceNote.trim(),
+  ]
+    .filter((line) => line.length > 0)
+    .join(". ");
   const description = [
     details.activities,
     `${details.dressCodeLabel}: ${details.dressCode}`,
     `${details.adultsOnlyLabel}. ${details.adultsOnlyNote}`,
+    details.entranceNote,
     details.parkingNote,
   ]
     .filter((line) => line.trim().length > 0)

@@ -64,7 +64,20 @@ export function faqItems(details: EventDetails): FaqItem[] {
           question: "How do I RSVP?",
           answer: `RSVP through Partiful. ${INVITE_LINK_COMING_SOON}`,
         },
-    { question: "Where do I park?", answer: details.parkingNote },
+    ...(details.entranceNote.trim()
+      ? [
+          {
+            question: "Where is the entrance?",
+            answer: details.entranceNote,
+          },
+        ]
+      : []),
+    {
+      question: "Where do I park?",
+      answer: [details.entranceNote, details.parkingNote]
+        .filter((line) => line.trim().length > 0)
+        .join(" "),
+    },
   ];
 }
 
