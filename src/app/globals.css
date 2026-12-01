@@ -11,15 +11,15 @@
   --font-display: var(--font-display);
   --font-mono: var(--font-sans);
   --font-heading: var(--font-display);
-  --color-gold: #d4bc7d;
-  --color-gold-deep: #a68445;
-  --color-ivory: #f6f1e6;
-  --color-ivory-dim: #d9d0c1;
-  --color-evergreen: #10241b;
-  --color-evergreen-deep: #0b1914;
-  --color-pine: #1a3a2c;
-  --color-burgundy: #7a2433;
-  --color-burgundy-deep: #541824;
+  --color-gold: #dcc48a;
+  --color-gold-deep: #b08a4a;
+  --color-ivory: #f8f1e3;
+  --color-ivory-dim: #dcd2c0;
+  --color-evergreen: #0f2319;
+  --color-evergreen-deep: #0a1813;
+  --color-pine: #1b3d2e;
+  --color-burgundy: #7c2434;
+  --color-burgundy-deep: #4f1722;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -59,38 +59,38 @@
 }
 
 :root {
-  --background: #0c1c16;
-  --foreground: #f6f1e6;
-  --card: #143026;
-  --card-foreground: #f6f1e6;
-  --popover: #143026;
-  --popover-foreground: #f6f1e6;
-  --primary: #7a2433;
-  --primary-foreground: #f6f1e6;
-  --secondary: #1a3a2c;
-  --secondary-foreground: #f6f1e6;
-  --muted: #1a3a2c;
-  --muted-foreground: #d9d0c1;
-  --accent: #d4bc7d;
+  --background: #0a1813;
+  --foreground: #f8f1e3;
+  --card: #152c23;
+  --card-foreground: #f8f1e3;
+  --popover: #152c23;
+  --popover-foreground: #f8f1e3;
+  --primary: #7c2434;
+  --primary-foreground: #f8f1e3;
+  --secondary: #1b3d2e;
+  --secondary-foreground: #f8f1e3;
+  --muted: #1b3d2e;
+  --muted-foreground: #dcd2c0;
+  --accent: #dcc48a;
   --accent-foreground: #1a140c;
-  --destructive: #7a2433;
-  --border: rgba(212, 188, 125, 0.45);
-  --input: rgba(212, 188, 125, 0.45);
-  --ring: #d4bc7d;
-  --chart-1: #d4bc7d;
-  --chart-2: #7a2433;
-  --chart-3: #1a3a2c;
-  --chart-4: #f6f1e6;
-  --chart-5: #a68445;
+  --destructive: #7c2434;
+  --border: rgba(220, 196, 138, 0.45);
+  --input: rgba(220, 196, 138, 0.45);
+  --ring: #dcc48a;
+  --chart-1: #dcc48a;
+  --chart-2: #7c2434;
+  --chart-3: #1b3d2e;
+  --chart-4: #f8f1e3;
+  --chart-5: #b08a4a;
   --radius: 0rem;
-  --sidebar: #10241b;
-  --sidebar-foreground: #f6f1e6;
-  --sidebar-primary: #7a2433;
-  --sidebar-primary-foreground: #f6f1e6;
-  --sidebar-accent: #1a3a2c;
-  --sidebar-accent-foreground: #f6f1e6;
-  --sidebar-border: rgba(212, 188, 125, 0.45);
-  --sidebar-ring: #d4bc7d;
+  --sidebar: #0f2319;
+  --sidebar-foreground: #f8f1e3;
+  --sidebar-primary: #7c2434;
+  --sidebar-primary-foreground: #f8f1e3;
+  --sidebar-accent: #1b3d2e;
+  --sidebar-accent-foreground: #f8f1e3;
+  --sidebar-border: rgba(220, 196, 138, 0.45);
+  --sidebar-ring: #dcc48a;
 }
 
 @layer base {
@@ -106,13 +106,16 @@
     min-height: 100%;
     overflow-x: hidden;
     background-image:
-      radial-gradient(ellipse 90% 42% at 50% -8%, rgba(212, 188, 125, 0.16), transparent 52%),
-      radial-gradient(ellipse 55% 36% at 100% 100%, rgba(122, 36, 51, 0.42), transparent 58%),
-      radial-gradient(ellipse 40% 30% at 0% 80%, rgba(26, 58, 44, 0.85), transparent 60%);
+      radial-gradient(ellipse 90% 42% at 50% -8%, rgba(220, 196, 138, 0.16), transparent 52%),
+      radial-gradient(ellipse 55% 36% at 100% 100%, rgba(124, 36, 52, 0.42), transparent 58%),
+      radial-gradient(ellipse 40% 30% at 0% 80%, rgba(27, 61, 46, 0.85), transparent 60%),
+      url("/theme/stone.webp");
+    background-size: auto, auto, auto, 512px 512px;
+    background-blend-mode: normal, normal, normal, soft-light;
   }
   ::selection {
-    background: #7a2433;
-    color: #f6f1e6;
+    background: #7c2434;
+    color: #f8f1e3;
   }
 }
 
@@ -136,7 +139,7 @@
 }
 
 .needle-field {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='%23d4bc7d' stroke-opacity='0.45' stroke-width='0.7'><path d='M28 46c10-2 16-12 18-22 3 10 10 20 20 22-10 3-17 11-20 22-3-11-10-19-18-22Z'/><path d='M96 108c8-1 12-9 14-18 2 9 8 16 16 18-8 2-13 8-15 16-2-8-7-14-15-16Z'/></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='%23dcc48a' stroke-opacity='0.45' stroke-width='0.7'><path d='M28 46c10-2 16-12 18-22 3 10 10 20 20 22-10 3-17 11-20 22-3-11-10-19-18-22Z'/><path d='M96 108c8-1 12-9 14-18 2 9 8 16 16 18-8 2-13 8-15 16-2-8-7-14-15-16Z'/></svg>");
   background-size: 160px 160px;
 }
 
@@ -153,7 +156,7 @@ dialog.lightbox::backdrop {
   position: fixed;
   top: 0;
   border-radius: 9999px;
-  background: #f6f1e6;
+  background: #f8f1e3;
   animation-name: snowfall;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
@@ -177,7 +180,7 @@ dialog.lightbox::backdrop {
   position: absolute;
   top: 0;
   border-radius: 9999px;
-  background: #f6f1e6;
+  background: #f8f1e3;
   animation-name: crestfall;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
@@ -201,7 +204,7 @@ article :is(p, li, dd) {
   width: 2.75rem;
   height: 1px;
   margin: 0.85rem auto 0;
-  background: #d4bc7d;
+  background: #dcc48a;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -225,6 +228,52 @@ article :is(p, li, dd) {
 
 html[data-page-hidden] :is(.snowflake, .crest-flake, .twinkle) {
   animation-play-state: paused;
+}
+
+
+.invite-card {
+  background-image:
+    linear-gradient(180deg, rgba(15, 35, 25, 0.55), rgba(10, 24, 19, 0.62)),
+    url("/theme/velvet.webp");
+  background-size: auto, 420px 420px;
+}
+
+.invite-body {
+  background-image:
+    linear-gradient(180deg, rgba(15, 35, 25, 0.88), rgba(10, 24, 19, 0.92)),
+    url("/theme/velvet.webp");
+  background-size: auto, 420px 420px;
+}
+
+.hero-overlay {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(10, 24, 19, 0.62) 0%,
+      rgba(10, 24, 19, 0.40) 42%,
+      rgba(10, 24, 19, 0.78) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(10, 24, 19, 0.40),
+      transparent 18%,
+      transparent 82%,
+      rgba(10, 24, 19, 0.40)
+    );
+}
+
+.theme-card {
+  background-image:
+    linear-gradient(rgba(8, 16, 13, 0.42), rgba(8, 16, 13, 0.48)),
+    url("/theme/velvet.webp");
+  background-size: auto, 360px 360px;
+}
+
+.theme-card-parchment {
+  background-image:
+    linear-gradient(rgba(15, 35, 25, 0.82), rgba(10, 24, 19, 0.86)),
+    url("/theme/parchment.webp");
+  background-size: auto, 420px 420px;
 }
 
 @media (max-width: 639px) {
@@ -256,8 +305,23 @@ html[data-page-hidden] :is(.snowflake, .crest-flake, .twinkle) {
   article {
     border-color: #1a140c !important;
     background: white !important;
+    background-image: none !important;
     color: #1a140c !important;
     box-shadow: none !important;
+  }
+
+  .invite-card,
+  .invite-body,
+  .theme-card,
+  .theme-card-parchment,
+  .hero-overlay {
+    background-image: none !important;
+  }
+
+  .theme-ornament,
+  .invite-hero img,
+  .hero-overlay {
+    display: none !important;
   }
 
   article :is(header, section, div, li, footer, p, h1, h2, h3, h4, dt, dd, a, span) {

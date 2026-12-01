@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { themeCardClass } from "@/components/theme-ornaments";
+import { cn } from "@/lib/utils";
 import type { LookbookGroup, LookbookLook, LookbookSwatch } from "@/config/event";
 
 export function Lookbook({
@@ -31,7 +33,7 @@ export function Lookbook({
               {group.looks.map((look) => (
                 <li
                   key={look.title}
-                  className="border border-gold/35 bg-black/15 p-4 text-left"
+                  className={cn("p-4 text-left", themeCardClass)}
                 >
                   <LookArt look={look} />
                   <h4 className="mt-4 font-display text-2xl leading-tight text-ivory italic">
@@ -52,7 +54,7 @@ export function Lookbook({
 
 function GuideList({ title, items }: { title: string; items: string[] }) {
   return (
-    <div className="border border-gold/35 bg-black/15 p-4">
+    <div className={cn("p-4", themeCardClass)}>
       <h3 className="text-[0.68rem] tracking-[0.22em] text-gold uppercase">
         {title}
       </h3>

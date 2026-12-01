@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="79.00 24.00 98.00 98.00" role="presentation" aria-hidden="true">
+<g id="compass-rose">
+<path id="Vector_4" d="M151 73C151 85.7025 140.703 96 128 96C115.297 96 105 85.7025 105 73C105 60.2975 115.297 50 128 50C140.703 50 151 60.2975 151 73Z" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#DCC48A"/>
+<path id="Vector_5" d="M110 55L115 60M141 86L146 91M110 91L115 86M141 60L146 55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#DCC48A"/>
+<path id="Vector_6" d="M128 39L136 65L162 73L136 81L128 107L120 81L94 73L120 65L128 39Z" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#DCC48A"/>
+<path id="Vector_7" d="M128 39V73M128 73H162M128 73V107M128 73H94" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#DCC48A"/>
+</g>
+</svg>

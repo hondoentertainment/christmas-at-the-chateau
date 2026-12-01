@@ -1,4 +1,6 @@
 import type { Credit, ExpectCard } from "@/config/event";
+import { themeCardClass } from "@/components/theme-ornaments";
+import { cn } from "@/lib/utils";
 import {
   CakeSlice,
   Camera,
@@ -33,7 +35,7 @@ export function ExpectCards({
         return (
           <li
             key={card.id}
-            className="border border-gold/35 bg-black/15 px-3 py-5 text-center"
+            className={cn("px-3 py-5 text-center", themeCardClass)}
           >
             <Icon className="mx-auto size-5 text-gold" aria-hidden="true" />
             <p className="mt-3 text-sm leading-snug text-ivory">{card.label}</p>

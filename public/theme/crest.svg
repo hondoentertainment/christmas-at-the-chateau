@@ -1,0 +1,21 @@
+<svg role="presentation" aria-hidden="true" width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+<g id="Generated icon">
+<g id="evergreen-wreath">
+<path id="Vector" d="M236 78C165 89 119 163 119 252C119 343 166 418 244 439M276 78C347 89 393 163 393 252C393 343 346 418 268 439" stroke-width="3.5" stroke-linecap="round" stroke="#8FB89A"/>
+<path id="Vector_2" d="M207 70L206 90L226 97M171 92L176 114L199 115M142 126L151 147L173 140M119 167L132 186L153 175M106 214L121 230L140 214M105 261L121 275L138 257M110 307L130 319L142 298M126 352L148 359L154 336M151 394L175 395V372M186 428L208 422L202 400M305 70L306 90L286 97M341 92L336 114L313 115M370 126L361 147L339 140M393 167L380 186L359 175M406 214L391 230L372 214M407 261L391 275L374 257M402 307L382 319L370 298M386 352L364 359L358 336M361 394L337 395V372M326 428L304 422L310 400" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#8FB89A"/>
+</g>
+<g id="interlocking-monogram">
+<path id="Vector_3" d="M272 195C260 178 244 171 225 171C185 171 161 208 161 256C161 304 185 341 225 341C244 341 260 334 272 317" stroke-width="10" stroke-linecap="round" stroke="#DCC48A"/>
+<path id="Vector_4" d="M346 195C334 178 318 171 299 171C259 171 235 208 235 256C235 304 259 341 299 341C318 341 334 334 346 317" stroke-width="10" stroke-linecap="round" stroke="#DCC48A"/>
+<path id="Vector_5" d="M272 179V207M272 305V333M346 179V207M346 305V333" stroke-width="4" stroke-linecap="round" stroke="#DCC48A"/>
+</g>
+<g id="crest-star">
+<path id="Vector_6" d="M256 40L261.6 55.8L278.4 56.3L265.1 66.5L269.8 82.6L256 73.2L242.2 82.6L246.9 66.5L233.6 56.3L250.4 55.8L256 40Z" fill="#DCC48A"/>
+</g>
+<g id="base-berry">
+<path id="Vector_7" d="M246 436L256 445L266 436" stroke-width="3" stroke-linecap="round" stroke="#8FB89A"/>
+<path id="Vector_8" d="M256 457C260.418 457 264 453.418 264 449C264 444.582 260.418 441 256 441C251.582 441 248 444.582 248 449C248 453.418 251.582 457 256 457Z" fill="#D16B7A"/>
+</g>
+</g>
+</svg>

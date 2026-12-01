@@ -13,7 +13,7 @@ export function sealIcon(size: number) {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#10241b",
+          background: "#0f2319",
         }}
       >
         <div
@@ -23,8 +23,8 @@ export function sealIcon(size: number) {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            background: "#7a2433",
-            border: `${stroke}px solid #d4bc7d`,
+            background: "#7c2434",
+            border: `${stroke}px solid #dcc48a`,
             transform: "rotate(45deg)",
           }}
         >
@@ -32,7 +32,7 @@ export function sealIcon(size: number) {
             style={{
               width: Math.max(2, Math.round(size * 0.16)),
               height: Math.max(2, Math.round(size * 0.16)),
-              background: "#d4bc7d",
+              background: "#dcc48a",
             }}
           />
         </div>
