@@ -164,14 +164,6 @@ export function Invitation() {
                   {event.dressCode}
                 </p>
               </div>
-              <p className="mx-auto mt-4 max-w-xl border border-gold/70 bg-burgundy/70 px-5 py-4 text-center text-ivory">
-                <span className="block text-[0.68rem] tracking-[0.22em] text-gold uppercase">
-                  {event.adultsOnlyLabel}
-                </span>
-                <span className="mt-2 block text-sm leading-relaxed">
-                  {event.adultsOnlyNote}
-                </span>
-              </p>
             </section>
 
             {event.showLookbook ? (
@@ -194,6 +186,15 @@ export function Invitation() {
                 />
               </section>
             ) : null}
+
+            <p className="mx-auto mt-8 max-w-xl border border-gold/70 bg-burgundy/70 px-5 py-4 text-center text-ivory">
+              <span className="block text-[0.68rem] tracking-[0.22em] text-gold uppercase">
+                {event.adultsOnlyLabel}
+              </span>
+              <span className="mt-2 block text-sm leading-relaxed">
+                {event.adultsOnlyNote}
+              </span>
+            </p>
 
             {event.showGames ? (
               <section
