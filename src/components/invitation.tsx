@@ -2,6 +2,7 @@ import { Countdown } from "@/components/countdown";
 import { ExpectCards } from "@/components/expect-cards";
 import { Gallery } from "@/components/gallery";
 import { Lookbook } from "@/components/lookbook";
+import Link from "next/link";
 import { CrestSnow } from "@/components/snow";
 import { DiamondRule, HeroGarland, Monogram } from "@/components/monogram";
 import { OpensInNewTab } from "@/components/opens-in-new-tab";
@@ -11,19 +12,16 @@ import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { event } from "@/config/event";
 import { displayTime, faqItems } from "@/lib/event-display";
+import { invitationNavLinks } from "@/lib/invitation-nav";
 
 const sectionClass = "section-reveal mt-16 scroll-mt-16 sm:mt-20";
 const headingClass =
   "invite-heading text-center font-display text-4xl text-ivory italic sm:text-[2.75rem]";
 
-const pageLinks = [
-  { href: "#expect-heading", label: "What to expect" },
-  { href: "#travel-heading", label: "Directions" },
-  ...(event.showLookbook ? [{ href: "#lookbook", label: "Lookbook" }] : []),
-  ...(event.showGames ? [{ href: "#games", label: "Games" }] : []),
-  { href: "#gallery-heading", label: "Gallery" },
-  { href: "#faq-heading", label: "Questions" },
-];
+const pageLinks = invitationNavLinks({
+  showLookbook: event.showLookbook,
+  showGames: event.showGames,
+});
 
 export function Invitation() {
   const room = event.room.trim();
@@ -75,18 +73,18 @@ export function Invitation() {
               <HeroGarland className="mt-3 h-7 w-40 text-gold sm:w-48" />
             </div>
             <nav
-              aria-label="On this page"
+              aria-label="Invitation"
               className="sticky top-0 z-30 -mx-5 mt-6 border-y border-gold/30 bg-[#10241b]/95 px-2 py-1 backdrop-blur-sm print:hidden sm:-mx-10 sm:px-4"
             >
               <div className="flex gap-x-1 overflow-x-auto sm:flex-wrap sm:justify-center [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {pageLinks.map((item) => (
-                  <a
+                  <Link
                     key={item.href}
                     href={item.href}
                     className="inline-flex min-h-10 shrink-0 items-center px-2 text-[0.62rem] tracking-[0.12em] whitespace-nowrap text-gold uppercase underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:min-h-11 sm:text-[0.68rem]"
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 ))}
               </div>
             </nav>
@@ -238,41 +236,6 @@ export function Invitation() {
                 {event.adultsOnlyNote}
               </span>
             </p>
-
-            {event.showGames ? (
-              <section
-                id="games"
-                aria-labelledby="games-heading"
-                className={sectionClass}
-              >
-                <h2 id="games-heading" className={headingClass}>
-                  Games
-                </h2>
-                <p className="mx-auto mt-3 max-w-md text-center text-sm leading-relaxed text-ivory-dim">
-                  {event.gamesNote}
-                </p>
-                <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-                  {event.games.map((game) => (
-                    <li
-                      key={game.name}
-                      className="border border-gold/35 bg-black/15 p-5 text-left"
-                    >
-                      <h3 className="font-display text-2xl leading-tight text-ivory italic">
-                        {game.name}
-                      </h3>
-                      {game.when?.trim() ? (
-                        <p className="mt-2 text-[0.68rem] tracking-[0.18em] text-gold uppercase">
-                          {game.when.trim()}
-                        </p>
-                      ) : null}
-                      <p className="mt-3 text-sm leading-relaxed text-ivory">
-                        {game.howToPlay}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ) : null}
 
             <section aria-labelledby="gallery-heading" className={sectionClass}>
               <h2 id="gallery-heading" className={headingClass}>

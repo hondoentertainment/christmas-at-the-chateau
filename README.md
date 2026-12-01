@@ -14,9 +14,7 @@ Everything a guest can read lives in [`src/config/event.ts`](src/config/event.ts
 | `activities` | The invite blurb under What to expect | The party description |
 | `expectCards` | The icon cards | Food, desserts, drinks, dancing, photo booth, surprise |
 | `credits` | “by …” on a matching card, and the Thank you list | First names only. `cardId` attaches a credit to a card |
-| `showGames` | `false` hides the Games link and section | Turn the section off without deleting the list |
-| `games` | Each card’s name, how to play, and optional `when` | Leave `when` blank unless a time is actually set |
-| `gamesNote` | The line under the Games heading | Currently “Games may change on the night.” |
+| `showGames` | `false` hides the Party Games tab | The games and best-dressed vote live on `/games`, not the home page |
 | `dressCode` | Shown under Dress code | The attire note |
 | `showLookbook` | `false` hides the Lookbook link and section | Turn the section off without deleting the looks |
 | `lookbook` | For him and For her groups | Each look’s title, one-line description, and swatches |
@@ -27,6 +25,13 @@ Everything a guest can read lives in [`src/config/event.ts`](src/config/event.ts
 | `gallery` | Empty until photos are added | One entry per photo, with alt text |
 
 Leave `countdown.timeZone` as `America/Los_Angeles`. Do not add guest names.
+
+## Party Games
+
+Games and the best-dressed vote are on the [Party Games](/games) tab, not the home page. The lookbook stays on the invitation. Before Saturday, December 5, 2026 at midnight Pacific time (`2026-12-05T08:00:00Z`), `/games` shows “Games unlock on Saturday, Dec 5” and does not include the game list. The page is rendered on the server at request time, so it unlocks on its own after that instant with no redeploy.
+
+The list itself is in [`src/config/party-games.ts`](src/config/party-games.ts). In preview or local development only, you can force the page open or closed with `GAMES_UNLOCK_MODE=unlocked` or `locked`, or by opening `/games?games=unlock` or `/games?games=lock`. Production ignores those overrides.
+
 
 ## Site URL
 

@@ -38,13 +38,6 @@ export type Credit = {
   cardId?: ExpectCard["id"];
 };
 
-export type PartyGame = {
-  name: string;
-  howToPlay: string;
-  /** Optional label such as "Later in the night". Leave unset when no time is known. */
-  when?: string;
-};
-
 export type LookbookMotif =
   | "velvet-blazer"
   | "pocket-square"
@@ -106,10 +99,8 @@ export type EventDetails = {
   adultsOnlyNote: string;
   expectCards: ExpectCard[];
   credits: Credit[];
-  /** Set false to hide the Games nav link and section. */
+  /** Set false to hide the Party Games tab. The list lives in party-games.ts. */
   showGames: boolean;
-  gamesNote: string;
-  games: PartyGame[];
   /** Set false to hide the Lookbook nav link and section. */
   showLookbook: boolean;
   lookbookIntro: string;
@@ -293,34 +284,6 @@ export const event: EventDetails = {
     },
   ],
   showGames: true,
-  gamesNote: "Games may change on the night.",
-  games: [
-    {
-      name: "Name That Christmas Tune",
-      howToPlay:
-        "A few seconds of a familiar holiday song. Anyone who knows it can call out the title. Nothing to bring.",
-    },
-    {
-      name: "Holiday movie trivia",
-      howToPlay:
-        "A handful of questions about well-known holiday films, answered out loud. No quiz sheet to carry.",
-    },
-    {
-      name: "Photo booth scavenger list",
-      howToPlay:
-        "A short list of festive poses posted by the photo booth. Try one if you feel like it.",
-    },
-    {
-      name: "Best-dressed vote",
-      howToPlay:
-        "A show of hands for festive cocktail attire: suit jackets and dressy holiday wear, not tuxedos or full formalwear.",
-    },
-    {
-      name: "Finish the carol line",
-      howToPlay:
-        "Someone starts a well-known carol line, and anyone nearby can finish it.",
-    },
-  ],
   gallery: [],
   galleryEmpty: "Photos from the night will appear here after December 5",
   galleryEmptyNote: "Photo booth shots will land here.",

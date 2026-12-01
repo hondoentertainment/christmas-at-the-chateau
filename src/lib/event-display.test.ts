@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { event } from "../config/event.ts";
+import { bestDressed, games, gamesNote } from "../config/party-games.ts";
 import {
   INVITE_LINK_COMING_SOON,
   TIME_COMING_SOON,
@@ -104,11 +105,14 @@ test("the shipped config uses the Partiful invite", () => {
   );
   assert.ok(event.lookbookSkip.some((item) => /tuxedo/i.test(item)));
   assert.equal(event.showGames, true);
-  assert.equal(event.gamesNote, "Games may change on the night.");
-  assert.ok(event.games.length >= 4 && event.games.length <= 5);
-  assert.ok(event.games.every((game) => !game.when));
+  assert.equal(gamesNote, "Games may change on the night.");
+  assert.equal(games.length, 4);
+  assert.ok(games.every((game) => !game.when));
+  assert.ok(games.every((game) => !/best-?dress/i.test(game.name)));
+  assert.equal(bestDressed.title, "Best-dressed vote");
+  assert.match(bestDressed.description, /festive cocktail attire/i);
   assert.doesNotMatch(
-    event.games.map((game) => `${game.name} ${game.howToPlay}`).join(" "),
+    games.map((game) => `${game.name} ${game.howToPlay}`).join(" "),
     /prize|team|confirmed|^\s*\d{1,2}:\d{2}/i,
   );
 });
