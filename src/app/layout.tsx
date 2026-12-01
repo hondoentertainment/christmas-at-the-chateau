@@ -1,13 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Outfit } from "next/font/google";
 import { EventJsonLd } from "@/components/event-json-ld";
+import { MotionGuard } from "@/components/motion-guard";
 import { event } from "@/config/event";
 import { siteDescription } from "@/lib/event-display";
 import "./globals.css";
 
 const display = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["500"],
   style: ["normal", "italic"],
   variable: "--font-display",
   display: "swap",
@@ -15,7 +16,7 @@ const display = Cormorant_Garamond({
 
 const sans = Outfit({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["400", "500"],
   variable: "--font-sans",
   display: "swap",
 });
@@ -82,6 +83,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
+        <MotionGuard />
         <EventJsonLd />
         <div id="page-scroll">{children}</div>
       </body>

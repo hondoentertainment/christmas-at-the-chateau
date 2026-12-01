@@ -187,6 +187,46 @@ dialog.lightbox::backdrop {
   animation: twinkle 3.8s ease-in-out infinite;
 }
 
+.invite-heading {
+  text-wrap: balance;
+}
+
+article :is(p, li, dd) {
+  text-wrap: pretty;
+}
+
+.invite-heading::after {
+  content: "";
+  display: block;
+  width: 2.75rem;
+  height: 1px;
+  margin: 0.85rem auto 0;
+  background: #d4bc7d;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .section-reveal {
+      animation: section-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+  }
+}
+
+@keyframes section-rise {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+html[data-page-hidden] :is(.snowflake, .crest-flake, .twinkle) {
+  animation-play-state: paused;
+}
+
 @media (max-width: 639px) {
   body.rsvp-bar-open {
     overflow: hidden;
@@ -195,6 +235,59 @@ dialog.lightbox::backdrop {
   body.rsvp-bar-open #page-scroll {
     height: calc(100dvh - 5.5rem);
     overflow-y: auto;
+  }
+}
+
+@media print {
+  @page {
+    margin: 0.6in;
+  }
+
+  html,
+  body,
+  #page-scroll {
+    height: auto !important;
+    overflow: visible !important;
+    background: white !important;
+    background-image: none !important;
+    color: #1a140c !important;
+  }
+
+  article {
+    border-color: #1a140c !important;
+    background: white !important;
+    color: #1a140c !important;
+    box-shadow: none !important;
+  }
+
+  article :is(header, section, div, li, footer, p, h1, h2, h3, h4, dt, dd, a, span) {
+    background: transparent !important;
+    color: #1a140c !important;
+    box-shadow: none !important;
+  }
+
+  .needle-field,
+  .crest-flake,
+  .snowflake,
+  .twinkle {
+    display: none !important;
+  }
+
+  article .invite-heading::after {
+    background: #1a140c !important;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+    word-break: break-all;
+  }
+
+  section,
+  li,
+  .section-reveal {
+    break-inside: avoid;
+    animation: none !important;
   }
 }
 

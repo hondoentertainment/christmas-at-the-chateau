@@ -69,7 +69,7 @@ export function StickyRsvp() {
 
   return (
     <div
-      className={`fixed inset-x-0 bottom-0 z-40 border-t border-gold/40 bg-evergreen/95 px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:hidden ${visible ? "" : "pointer-events-none invisible"}`}
+      className={`fixed inset-x-0 bottom-0 z-40 border-t border-gold/40 bg-evergreen/95 px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] print:hidden sm:hidden ${visible ? "" : "pointer-events-none invisible"}`}
       aria-hidden={visible ? undefined : true}
     >
       <a

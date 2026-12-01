@@ -3,7 +3,7 @@ import { ExpectCards } from "@/components/expect-cards";
 import { Gallery } from "@/components/gallery";
 import { Lookbook } from "@/components/lookbook";
 import { CrestSnow } from "@/components/snow";
-import { DiamondRule, Monogram } from "@/components/monogram";
+import { DiamondRule, HeroGarland, Monogram } from "@/components/monogram";
 import { OpensInNewTab } from "@/components/opens-in-new-tab";
 import { RsvpControl } from "@/components/rsvp-control";
 import { StickyRsvp } from "@/components/sticky-rsvp";
@@ -11,6 +11,10 @@ import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { event } from "@/config/event";
 import { displayTime, faqItems } from "@/lib/event-display";
+
+const sectionClass = "section-reveal mt-16 scroll-mt-16 sm:mt-20";
+const headingClass =
+  "invite-heading text-center font-display text-4xl text-ivory italic sm:text-[2.75rem]";
 
 const pageLinks = [
   { href: "#expect-heading", label: "What to expect" },
@@ -68,10 +72,11 @@ export function Invitation() {
               <p className="mt-5 font-display text-xl text-ivory italic sm:text-2xl">
                 {event.dateLabel}
               </p>
+              <HeroGarland className="mt-3 h-7 w-40 text-gold sm:w-48" />
             </div>
             <nav
               aria-label="On this page"
-              className="sticky top-0 z-30 -mx-5 mt-6 border-y border-gold/30 bg-[#10241b]/95 px-2 py-1 backdrop-blur-sm sm:-mx-10 sm:px-4"
+              className="sticky top-0 z-30 -mx-5 mt-6 border-y border-gold/30 bg-[#10241b]/95 px-2 py-1 backdrop-blur-sm print:hidden sm:-mx-10 sm:px-4"
             >
               <div className="flex gap-x-1 overflow-x-auto sm:flex-wrap sm:justify-center [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {pageLinks.map((item) => (
@@ -152,11 +157,8 @@ export function Invitation() {
               </div>
             </section>
 
-            <section aria-labelledby="expect-heading" className="mt-12 scroll-mt-16">
-              <h2
-                id="expect-heading"
-                className="text-center font-display text-4xl text-ivory italic"
-              >
+            <section aria-labelledby="expect-heading" className={sectionClass}>
+              <h2 id="expect-heading" className={headingClass}>
                 What to expect
               </h2>
               <p className="mx-auto mt-4 max-w-2xl text-center font-display text-lg leading-relaxed text-ivory italic sm:text-xl">
@@ -173,11 +175,8 @@ export function Invitation() {
               </div>
             </section>
 
-            <section aria-labelledby="travel-heading" className="mt-12 scroll-mt-16">
-              <h2
-                id="travel-heading"
-                className="text-center font-display text-4xl text-ivory italic"
-              >
+            <section aria-labelledby="travel-heading" className={sectionClass}>
+              <h2 id="travel-heading" className={headingClass}>
                 Directions
               </h2>
               <div className="mt-6 border border-gold/35 bg-black/15 p-5 sm:p-6">
@@ -217,12 +216,9 @@ export function Invitation() {
               <section
                 id="lookbook"
                 aria-labelledby="lookbook-heading"
-                className="mt-12 scroll-mt-16"
+                className={sectionClass}
               >
-                <h2
-                  id="lookbook-heading"
-                  className="text-center font-display text-4xl text-ivory italic"
-                >
+                <h2 id="lookbook-heading" className={headingClass}>
                   Lookbook
                 </h2>
                 <Lookbook
@@ -247,12 +243,9 @@ export function Invitation() {
               <section
                 id="games"
                 aria-labelledby="games-heading"
-                className="mt-12 scroll-mt-16"
+                className={sectionClass}
               >
-                <h2
-                  id="games-heading"
-                  className="text-center font-display text-4xl text-ivory italic"
-                >
+                <h2 id="games-heading" className={headingClass}>
                   Games
                 </h2>
                 <p className="mx-auto mt-3 max-w-md text-center text-sm leading-relaxed text-ivory-dim">
@@ -281,11 +274,8 @@ export function Invitation() {
               </section>
             ) : null}
 
-            <section aria-labelledby="gallery-heading" className="mt-12 scroll-mt-16">
-              <h2
-                id="gallery-heading"
-                className="text-center font-display text-4xl text-ivory italic"
-              >
+            <section aria-labelledby="gallery-heading" className={sectionClass}>
+              <h2 id="gallery-heading" className={headingClass}>
                 Gallery
               </h2>
               <div className="mt-6">
@@ -297,11 +287,8 @@ export function Invitation() {
               </div>
             </section>
 
-            <section aria-labelledby="faq-heading" className="mt-12 scroll-mt-16">
-              <h2
-                id="faq-heading"
-                className="text-center font-display text-4xl text-ivory italic"
-              >
+            <section aria-labelledby="faq-heading" className={sectionClass}>
+              <h2 id="faq-heading" className={headingClass}>
                 Questions
               </h2>
               <dl className="mx-auto mt-6 max-w-xl">

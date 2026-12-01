@@ -47,7 +47,7 @@ export function CrestSnow() {
 
 export function Snow() {
   return (
-    <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+    <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden print:hidden" aria-hidden="true">
       {flakes.map((flake) => (
         <span
           key={`${flake.left}-${flake.delay}`}

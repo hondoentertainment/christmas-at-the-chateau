@@ -38,7 +38,7 @@ export function ShareButton() {
   }
 
   return (
-    <div className="flex flex-col items-center gap-2">
+    <div className="flex flex-col items-center gap-2 print:hidden">
       <Button
         type="button"
         variant="outline"
