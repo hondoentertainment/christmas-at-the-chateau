@@ -1,4 +1,4 @@
-import type { ExpectCard } from "@/config/event";
+import type { Credit, ExpectCard } from "@/config/event";
 import {
   CakeSlice,
   Camera,
@@ -18,11 +18,18 @@ const icons: Record<ExpectCard["id"], LucideIcon> = {
   surprise: Sparkles,
 };
 
-export function ExpectCards({ cards }: { cards: ExpectCard[] }) {
+export function ExpectCards({
+  cards,
+  credits,
+}: {
+  cards: ExpectCard[];
+  credits: Credit[];
+}) {
   return (
     <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
       {cards.map((card) => {
         const Icon = icons[card.id];
+        const credit = credits.find((item) => item.cardId === card.id);
         return (
           <li
             key={card.id}
@@ -30,6 +37,9 @@ export function ExpectCards({ cards }: { cards: ExpectCard[] }) {
           >
             <Icon className="mx-auto size-5 text-gold" aria-hidden="true" />
             <p className="mt-3 text-sm leading-snug text-ivory">{card.label}</p>
+            {credit ? (
+              <p className="mt-1 text-xs text-ivory-dim">by {credit.name}</p>
+            ) : null}
           </li>
         );
       })}

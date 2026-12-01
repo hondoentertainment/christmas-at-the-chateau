@@ -77,6 +77,10 @@ test("the shipped config uses the Partiful invite", () => {
     "Photos from the night will appear here after December 5",
   );
   assert.equal(event.expectCards.length, 6);
+  assert.deepEqual(
+    event.credits.map((credit) => `${credit.role} by ${credit.name}`),
+    ["Food by Jeremy", "Desserts by Chris", "Decorations by Tami"],
+  );
   assert.equal(event.showLookbook, true);
   assert.deepEqual(
     event.lookbook.map((group) => group.label),

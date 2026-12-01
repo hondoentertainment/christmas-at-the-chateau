@@ -155,7 +155,7 @@ export function Invitation() {
               <p className="mx-auto mt-4 max-w-2xl text-center font-display text-lg leading-relaxed text-ivory italic sm:text-xl">
                 {event.activities}
               </p>
-              <ExpectCards cards={event.expectCards} />
+              <ExpectCards cards={event.expectCards} credits={event.credits} />
               <div className="mx-auto mt-8 max-w-xl border border-gold/30 bg-black/15 px-5 py-5 text-center">
                 <h3 className="text-[0.68rem] tracking-[0.22em] text-gold uppercase">
                   {event.dressCodeLabel}
@@ -332,6 +332,20 @@ export function Invitation() {
               </p>
               <p className="mt-2 text-sm text-ivory-dim">{event.dateLabel}</p>
               <p className="mt-1 text-sm text-ivory-dim">{event.addressLine}</p>
+              {event.credits.length > 0 ? (
+                <div className="mx-auto mt-8 max-w-md">
+                  <h2 className="text-[0.68rem] tracking-[0.22em] text-gold uppercase">
+                    Thank you
+                  </h2>
+                  <ul className="mt-3 space-y-1 text-sm text-ivory">
+                    {event.credits.map((credit) => (
+                      <li key={credit.role}>
+                        {credit.role} by {credit.name}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
               <div className="mt-6 flex justify-center">
                 <ShareButton />
               </div>

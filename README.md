@@ -13,6 +13,7 @@ Everything a guest can read lives in [`src/config/event.ts`](src/config/event.ts
 | `room` | Hidden. The room is not known yet, so nothing is shown | The room line appears under the address |
 | `activities` | The invite blurb under What to expect | The party description |
 | `expectCards` | The icon cards | Food, desserts, drinks, dancing, photo booth, surprise |
+| `credits` | “by …” on a matching card, and the Thank you list | First names only. `cardId` attaches a credit to a card |
 | `showGames` | `false` hides the Games link and section | Turn the section off without deleting the list |
 | `games` | Each card’s name, how to play, and optional `when` | Leave `when` blank unless a time is actually set |
 | `gamesNote` | The line under the Games heading | Currently “Games may change on the night.” |

@@ -31,6 +31,13 @@ export type ExpectCard = {
   label: string;
 };
 
+export type Credit = {
+  role: string;
+  name: string;
+  /** When set, this credit also appears on that What to expect card. */
+  cardId?: ExpectCard["id"];
+};
+
 export type PartyGame = {
   name: string;
   howToPlay: string;
@@ -96,6 +103,7 @@ export type EventDetails = {
   adultsOnlyLabel: string;
   adultsOnlyNote: string;
   expectCards: ExpectCard[];
+  credits: Credit[];
   /** Set false to hide the Games nav link and section. */
   showGames: boolean;
   gamesNote: string;
@@ -152,6 +160,11 @@ export const event: EventDetails = {
     { id: "dancing", label: "Dancing" },
     { id: "photo-booth", label: "Photo booth" },
     { id: "surprise", label: "Maybe a surprise or two" },
+  ],
+  credits: [
+    { role: "Food", name: "Jeremy", cardId: "food" },
+    { role: "Desserts", name: "Chris", cardId: "desserts" },
+    { role: "Decorations", name: "Tami" },
   ],
   showLookbook: true,
   lookbookIntro:
