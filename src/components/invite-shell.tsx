@@ -37,9 +37,6 @@ export function InviteShell({
           <CornerOrnaments />
           <header className="relative z-10 bg-burgundy px-5 py-4 text-center sm:px-8">
             <Crest className="mx-auto h-12 w-12 sm:h-14 sm:w-14" />
-            <p className="mt-2 text-balance font-display text-lg text-ivory italic sm:text-xl">
-              {event.hostLine}
-            </p>
             <span
               className="mx-auto mt-2 block h-px w-16 bg-gold"
               aria-hidden="true"

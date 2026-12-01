@@ -52,7 +52,6 @@ test("the shipped config uses the Partiful invite", () => {
   assert.equal(displayTime(event.time), "6:30 p.m. PT");
   assert.equal(INVITE_LINK_COMING_SOON, "Invite link coming soon");
   assert.equal(event.title, "Christmas at the Chateau Holiday Party");
-  assert.equal(event.hostLine, "Hosted by Kyle Henderson");
   assert.equal(event.countdown.timeZone, "America/Los_Angeles");
   assert.equal(event.countdown.year, 2026);
   assert.equal(event.countdown.month, 12);
@@ -146,4 +145,26 @@ test("the presenter line and photo hashtag ship in config", () => {
     (item) => item.question === "How do I share photos?",
   );
   assert.equal(share?.answer, event.photoShareLine);
+});
+
+test("the invite does not ship a host line or host name", () => {
+  const guestFacing = [
+    event.presenter,
+    event.title,
+    event.dateLabel,
+    event.time,
+    event.activities,
+    event.dressCode,
+    event.adultsOnlyLabel,
+    event.adultsOnlyNote,
+    event.entranceNote,
+    event.parkingNote,
+    event.photoShareLine,
+    siteDescription(event),
+    ...faqItems(event).flatMap((item) => [item.question, item.answer]),
+  ].join("\n");
+  assert.doesNotMatch(guestFacing, /Kyle/);
+  assert.doesNotMatch(guestFacing, /Henderson/);
+  assert.doesNotMatch(guestFacing, /Hosted by/i);
+  assert.doesNotMatch(siteDescription(event), /Kyle|Henderson|Hosted by/i);
 });

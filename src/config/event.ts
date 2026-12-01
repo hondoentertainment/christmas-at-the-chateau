@@ -71,7 +71,6 @@ export type EventDetails = {
   title: string;
   /** Display line, e.g. "Hondo Entertainment Presents". */
   presenter: string;
-  hostLine: string;
   dateLabel: string;
   time: string;
   countdown: {
@@ -123,7 +122,6 @@ export type EventDetails = {
 export const event: EventDetails = {
   title: "Christmas at the Chateau Holiday Party",
   presenter: "Hondo Entertainment Presents",
-  hostLine: "Hosted by Kyle Henderson",
   dateLabel: "Saturday, December 5, 2026",
   time: "6:30 p.m. PT",
   countdown: {

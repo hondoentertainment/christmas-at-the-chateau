@@ -1,6 +1,6 @@
 # Christmas at the chateau
 
-A one-page invitation for Christmas at the Chateau Holiday Party, hosted by Kyle Henderson, on Saturday, December 5, 2026 at 6:30 p.m. PT at Greenlake Village in Seattle.
+A one-page invitation for Christmas at the Chateau Holiday Party, on Saturday, December 5, 2026 at 6:30 p.m. PT at Greenlake Village in Seattle.
 
 ## Edit the details
 

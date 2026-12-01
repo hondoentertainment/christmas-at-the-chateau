@@ -67,18 +67,6 @@ export default async function OpenGraphImage() {
               padding: "24px 40px",
             }}
           >
-            <div
-              style={{
-                display: "flex",
-                letterSpacing: "0.08em",
-                fontSize: 22,
-                color: "#d4bc7d",
-                fontFamily: "Cormorant Garamond",
-                fontStyle: "italic",
-              }}
-            >
-              {event.hostLine}
-            </div>
             {event.presenter.trim() ? (
               <img
                 src={lockupSrc}
@@ -86,7 +74,7 @@ export default async function OpenGraphImage() {
                 width={680}
                 height={183}
                 style={{
-                  marginTop: 18,
+                  marginTop: 0,
                   width: 680,
                   height: 183,
                   objectFit: "contain",
