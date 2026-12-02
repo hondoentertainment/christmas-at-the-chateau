@@ -39,7 +39,9 @@ test("the shipped invite starts at 6:30pm Pacific and has no end", () => {
   assert.doesNotMatch(ics, /what to bring/i);
   assert.match(ics, /Share your photos with #christmasatchateau/);
   assert.doesNotMatch(ics, /Kyle|Henderson|Hosted by/i);
-  const entranceLine = (ics.match(/The party entrance[^.]*\./) ?? [""])[0];
+  const entranceLine = (ics.match(/Look for the East Building[^.]*\./) ?? [""])[0];
+  assert.match(entranceLine, /Full Circle and the benches/);
+  assert.match(entranceLine, /just north of the PCC Community Markets entrance/);
   assert.doesNotMatch(entranceLine, /427 NE 72nd/);
 });
 

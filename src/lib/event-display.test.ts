@@ -78,8 +78,11 @@ test("the shipped config uses the Partiful invite", () => {
   assert.equal(event.addressLine, "427 NE 72nd St, Seattle, WA 98115");
   assert.equal(
     event.entranceNote,
-    "The party entrance is just north of the PCC Community Markets entrance.",
+    "Look for the East Building, lower entrance, right in front of Full Circle and the benches, just north of the PCC Community Markets entrance.",
   );
+  assert.match(event.entranceNote, /East Building, lower entrance/);
+  assert.match(event.entranceNote, /Full Circle and the benches/);
+  assert.match(event.entranceNote, /just north of the PCC Community Markets entrance/);
   assert.doesNotMatch(event.entranceNote, /427|Greenlake Village/);
   assert.equal(event.gallery.length, 0);
   assert.equal(

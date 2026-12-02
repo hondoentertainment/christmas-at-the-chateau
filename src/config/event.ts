@@ -174,7 +174,7 @@ export const event: EventDetails = {
     "https://www.google.com/maps/search/?api=1&query=Greenlake+Village+427+NE+72nd+St+Seattle+WA+98115",
   mapLabel: "Google Maps",
   entranceNote:
-    "The party entrance is just north of the PCC Community Markets entrance.",
+    "Look for the East Building, lower entrance, right in front of Full Circle and the benches, just north of the PCC Community Markets entrance.",
   parkingSections,
   parkingNote: formatParkingNote(parkingSections),
   partifulUrl: "https://partiful.com/e/GMNqMqFve1woi5W6H1qa?c=HOqqKsB4",
