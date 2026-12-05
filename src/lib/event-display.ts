@@ -1,5 +1,4 @@
 import type { EventDetails } from "@/config/event";
-import { GAMES_UNLOCK_LABEL } from "./games-unlock.ts";
 
 export const TIME_COMING_SOON = "Time coming soon";
 export const INVITE_LINK_COMING_SOON = "Invite link coming soon";
@@ -49,7 +48,7 @@ export type FaqItem = {
   /** When set, the word "Partiful" in `answer` is the link. */
   href?: string;
   /** When set, the page may render a richer block for this answer. */
-  id?: "parking" | "games-unlock";
+  id?: "parking" | "games";
 };
 
 export function faqItems(details: EventDetails): FaqItem[] {
@@ -87,9 +86,10 @@ export function faqItems(details: EventDetails): FaqItem[] {
     ...(details.showGames
       ? [
           {
-            id: "games-unlock" as const,
-            question: "When do the party games unlock?",
-            answer: GAMES_UNLOCK_LABEL,
+            id: "games" as const,
+            question: "Where are the party games?",
+            answer:
+              "Party games, icebreakers, and the photo booth directions are on the Party Games tab.",
           },
         ]
       : []),

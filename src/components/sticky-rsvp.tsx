@@ -53,7 +53,7 @@ export function StickyRsvp() {
     if (visible) {
       const top = window.scrollY || scroller.scrollTop;
       document.body.classList.add("rsvp-bar-open");
-      scroller.style.height = "calc(100dvh - 5.5rem)";
+      scroller.style.height = "calc(100dvh - 7rem)";
       scroller.style.overflowY = "auto";
       scroller.scrollTop = top;
       return;

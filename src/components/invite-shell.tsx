@@ -34,7 +34,7 @@ export function InviteShell({
     <main
       id="content"
       className={cn(
-        "relative z-10 mx-auto w-full max-w-[920px] px-3 py-6 pb-24 sm:px-6 sm:py-12 sm:pb-12 lg:py-16",
+        "relative z-10 mx-auto w-full max-w-[920px] px-3 py-6 pb-36 sm:px-6 sm:py-12 sm:pb-12 lg:py-16",
         className,
       )}
     >

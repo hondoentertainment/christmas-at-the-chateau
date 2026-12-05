@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { event } from "../config/event.ts";
 import { invitationNavLinks } from "./invitation-nav.ts";
-import { GAMES_UNLOCK_LABEL } from "./games-unlock.ts";
 import { games, gamesNote } from "../config/party-games.ts";
 import {
   INVITE_LINK_COMING_SOON,
@@ -148,6 +147,9 @@ test("the entrance note appears in arrival questions", () => {
   assert.match(parking?.answer ?? "", /\$14\/4 hr/);
   assert.match(parking?.answer ?? "", /\$18\/6 hr/);
   assert.match(parking?.answer ?? "", /\$22\/10/);
+  assert.match(parking?.answer ?? "", /Arriving after 6 p\.m\./);
+  assert.match(parking?.answer ?? "", /garage attendant is listed Saturday 10 a\.m\.–6 p\.m\./);
+  assert.match(parking?.answer ?? "", /2-hour paid until 8 p\.m\., then free/);
   assert.match(parking?.answer ?? "", /Saturday 10 a\.m\.–6 p\.m\./);
   assert.match(parking?.answer ?? "", /After-hours entry and exit are not posted/);
   assert.match(parking?.answer ?? "", /PCC validation covers 90 minutes with a purchase only/);
@@ -168,12 +170,19 @@ test("the entrance note appears in arrival questions", () => {
   );
 });
 
-test("games unlock copy matches midnight Pacific", () => {
-  assert.equal(GAMES_UNLOCK_LABEL, "Unlocks Saturday, Dec 5, at midnight PT");
-  const unlock = faqItems(event).find(
-    (item) => item.question === "When do the party games unlock?",
+test("the games FAQ points to the Party Games tab and has no unlock gate", () => {
+  const items = faqItems(event);
+  const games = items.find((item) => item.question === "Where are the party games?");
+  assert.equal(
+    games?.answer,
+    "Party games, icebreakers, and the photo booth directions are on the Party Games tab.",
   );
-  assert.equal(unlock?.answer, GAMES_UNLOCK_LABEL);
+  assert.equal(
+    items.some((item) => /unlock/i.test(item.question) || /unlock/i.test(item.answer)),
+    false,
+  );
+  const blob = items.map((item) => `${item.question} ${item.answer}`).join(" ");
+  assert.doesNotMatch(blob, /Unlocks Saturday, Dec 5, at midnight PT/);
 });
 
 test("the mobile nav uses short labels and hides an empty gallery", () => {

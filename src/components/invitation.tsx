@@ -19,7 +19,6 @@ import {
 import { Button } from "@/components/ui/button";
 import { event } from "@/config/event";
 import { displayTime, faqItems } from "@/lib/event-display";
-import { GAMES_UNLOCK_LABEL } from "@/lib/games-unlock";
 import { invitationNavLinks } from "@/lib/invitation-nav";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
@@ -180,7 +179,10 @@ export function Invitation() {
         </section>
       ) : null}
 
-      <section aria-labelledby="travel-heading" className={sectionClass}>
+      <section
+        aria-labelledby="travel-heading"
+        className={cn(sectionClass, "pb-28 sm:pb-0")}
+      >
         <SectionHeading id="travel-heading" icon="directions">
           Directions
         </SectionHeading>
@@ -264,7 +266,7 @@ export function Invitation() {
                 Games
               </span>
               <span className="mt-2 block font-display text-xl leading-snug text-ivory italic sm:text-2xl">
-                {GAMES_UNLOCK_LABEL}
+                Candy Cane Hang, Candy Cane Twirl, and the photo booth
               </span>
             </Link>
           </p>

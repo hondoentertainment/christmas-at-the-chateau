@@ -134,6 +134,10 @@ export type EventDetails = {
 
 export const parkingSections: ParkingSection[] = [
   {
+    title: "Arriving after 6 p.m.",
+    body: "The garage attendant is listed Saturday 10 a.m.–6 p.m. Street parking around the building is 2-hour paid until 8 p.m., then free. PCC validation covers 90 minutes with a purchase only.",
+  },
+  {
     title: "Garage",
     body: "Park in the Greenlake Village covered garage. Entrances are on NE 71st St and NE 72nd St. Posted rates: first 30 minutes free, then $4/1 hr, $7/2 hr, $14/4 hr, $18/6 hr, and $22/10–24 hr. An attendant is on duty Saturday 10 a.m.–6 p.m. After-hours entry and exit are not posted, so have a backup plan. PCC validation covers 90 minutes with a purchase only.",
   },

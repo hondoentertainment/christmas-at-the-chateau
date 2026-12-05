@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { GamesUnlockRefresh } from "@/components/games-unlock-refresh";
 import { InvitationNav } from "@/components/invite-nav";
 import { InviteShell } from "@/components/invite-shell";
 import { PhotoBoothTabs } from "@/components/photo-booth-tabs";
@@ -22,11 +21,10 @@ import {
 } from "@/config/icebreakers";
 import { event } from "@/config/event";
 import { PresenterLockup } from "@/components/presenter-lockup";
-import { GAMES_UNLOCK_LABEL } from "@/lib/games-unlock";
 import { invitationNavLinks } from "@/lib/invitation-nav";
 import { cn } from "@/lib/utils";
 
-export function PartyGamesPage({ unlocked }: { unlocked: boolean }) {
+export function PartyGamesPage() {
   const links = invitationNavLinks({
     showLookbook: event.showLookbook,
     showGames: event.showGames,
@@ -71,38 +69,8 @@ export function PartyGamesPage({ unlocked }: { unlocked: boolean }) {
         </p>
       }
     >
-      {unlocked ? <UnlockedGames /> : <LockedGames />}
+      <UnlockedGames />
     </InviteShell>
-  );
-}
-
-function LockedGames() {
-  return (
-    <section aria-labelledby="games-heading" className="mt-2">
-      <SectionHeading id="games-heading" icon="games" as="h1">
-        Party Games
-      </SectionHeading>
-      <div className="mx-auto mt-5 max-w-md">
-        <Image
-          src="/theme/games-locked.webp"
-          alt="A closed antique wooden chateau door decorated with evergreen garland, a burgundy ribbon, and candlelight in the snow"
-          width={800}
-          height={1000}
-          priority
-          sizes="(max-width: 448px) 100vw, 448px"
-          className="h-auto w-full border border-gold/40 object-cover"
-        />
-      </div>
-      <p className="mx-auto mt-5 max-w-md border border-gold/70 bg-burgundy/70 px-5 py-6 text-center text-[#fdf8ef]">
-        <span className="block font-display text-2xl leading-snug italic sm:text-3xl">
-          {GAMES_UNLOCK_LABEL}
-        </span>
-        <span className="mt-3 block text-base leading-relaxed text-[#fdf8ef]">
-          The party games will appear here then.
-        </span>
-      </p>
-      <GamesUnlockRefresh />
-    </section>
   );
 }
 

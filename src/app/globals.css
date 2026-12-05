@@ -378,8 +378,10 @@ html[data-page-hidden] :is(.snowflake, .crest-flake, .twinkle) {
   }
 
   body.rsvp-bar-open #page-scroll {
-    height: calc(100dvh - 5.5rem);
+    height: calc(100dvh - 7rem);
     overflow-y: auto;
+    padding-bottom: 1.5rem;
+    scroll-padding-bottom: 1.5rem;
   }
 }
 

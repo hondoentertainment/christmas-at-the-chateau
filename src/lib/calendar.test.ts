@@ -32,6 +32,11 @@ test("the shipped invite starts at 6:30pm Pacific and has no end", () => {
   assert.match(ics, /LOCATION:.*427 NE 72nd St/);
   assert.match(ics, /Greenlake Village covered garage/);
   assert.match(ics, /first 30 minutes free/);
+  assert.match(ics, /Arriving after 6 p\.m\./);
+  assert.match(ics, /garage attendant is listed Saturday 10 a\.m\.–6 p\.m\./);
+  assert.match(ics, /2-hour paid until 8 p\.m\.\\, then free/);
+  assert.match(ics, /PCC validation covers 90 minutes with a purchase only/);
+  assert.doesNotMatch(ics, /Unlocks Saturday, Dec 5, at midnight PT/);
   assert.doesNotMatch(ics, /Games may change on the night/);
   assert.doesNotMatch(ics, /Best-dressed/i);
   assert.doesNotMatch(ics, /DTEND/);
