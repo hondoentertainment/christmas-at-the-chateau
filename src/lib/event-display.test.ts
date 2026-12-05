@@ -116,14 +116,20 @@ test("the shipped config uses the Partiful invite", () => {
   );
   assert.ok(event.lookbookSkip.some((item) => /tuxedo/i.test(item)));
   assert.equal(event.showGames, true);
-  assert.equal(gamesNote, "Games may change on the night.");
-  assert.equal(games.length, 4);
+  assert.equal(gamesNote, "");
+  assert.equal(games.length, 2);
+  assert.deepEqual(
+    games.map((game) => game.name),
+    ["Candy Cane Hang Game", "Candy Cane Twirl Game"],
+  );
   assert.ok(games.every((game) => !game.when));
   assert.ok(games.every((game) => !/best-?dress/i.test(game.name)));
   assert.equal(bestDressed.title, "Best-dressed vote");
   assert.match(bestDressed.description, /festive cocktail attire/i);
   assert.doesNotMatch(
-    games.map((game) => `${game.name} ${game.howToPlay}`).join(" "),
+    games
+      .map((game) => `${game.name} ${game.steps.join(" ")} ${game.elimination}`)
+      .join(" "),
     /prize|team|confirmed|^\s*\d{1,2}:\d{2}/i,
   );
 });

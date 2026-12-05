@@ -9,7 +9,12 @@ import {
   SectionHeading,
   themeCardClass,
 } from "@/components/theme-ornaments";
-import { bestDressed, games, gamesNote } from "@/config/party-games";
+import {
+  bestDressed,
+  games,
+  gamesNote,
+  photoBooth,
+} from "@/config/party-games";
 import { event } from "@/config/event";
 import { PresenterLockup } from "@/components/presenter-lockup";
 import { GAMES_UNLOCK_LABEL } from "@/lib/games-unlock";
@@ -101,29 +106,101 @@ function UnlockedGames() {
         <SectionHeading id="games-heading" icon="games" as="h1">
           Party Games
         </SectionHeading>
-        <p className="mx-auto mt-3 max-w-md text-center text-sm leading-relaxed text-ivory-dim">
-          {gamesNote}
-        </p>
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+        {gamesNote.trim() ? (
+          <p className="mx-auto mt-3 max-w-md text-center text-sm leading-relaxed text-ivory-dim">
+            {gamesNote}
+          </p>
+        ) : null}
+        <ul className="mt-6 grid gap-4">
           {games.map((game) => (
             <li
               key={game.name}
-              className={cn("p-5 text-left", themeCardClass)}
+              className={cn("p-5 text-left sm:p-6", themeCardClass)}
             >
-              <h2 className="font-display text-2xl leading-tight text-ivory italic">
+              <h2 className="font-display text-2xl leading-tight text-ivory italic sm:text-3xl">
                 {game.name}
               </h2>
+              <p className="mt-2 text-[0.68rem] tracking-[0.18em] text-gold uppercase">
+                {game.players}
+              </p>
               {game.when?.trim() ? (
                 <p className="mt-2 text-[0.68rem] tracking-[0.18em] text-gold uppercase">
                   {game.when.trim()}
                 </p>
               ) : null}
-              <p className="mt-3 text-sm leading-relaxed text-ivory">
-                {game.howToPlay}
-              </p>
+              <ol className="mt-4 list-decimal space-y-3 pl-5 text-sm leading-relaxed text-ivory">
+                {game.steps.map((step) => (
+                  <li key={step}>{step}</li>
+                ))}
+                <li>
+                  <span className="tracking-wide text-gold uppercase">
+                    Elimination:{" "}
+                  </span>
+                  {game.elimination}
+                </li>
+              </ol>
+              {game.image ? (
+                <Image
+                  src={game.image.src}
+                  alt={game.image.alt}
+                  width={game.image.width}
+                  height={game.image.height}
+                  sizes="(max-width: 640px) calc(100vw - 4rem), 36rem"
+                  className="mt-5 h-auto w-full border border-gold/30"
+                />
+              ) : null}
             </li>
           ))}
         </ul>
+      </section>
+
+      <section aria-labelledby="photo-booth-heading">
+        <SectionHeading id="photo-booth-heading" icon="gallery">
+          {photoBooth.title}
+        </SectionHeading>
+        <p className="mx-auto mt-3 max-w-xl text-center text-sm leading-relaxed text-ivory-dim">
+          {photoBooth.intro}
+        </p>
+        <ul className="mt-6 grid gap-4">
+          {photoBooth.variants.map((variant) => (
+            <li
+              key={variant.guideLabel}
+              className={cn("p-5 text-left sm:p-6", themeCardClass)}
+            >
+              <h3 className="font-display text-2xl leading-tight text-ivory italic">
+                {variant.guideLabel}
+              </h3>
+              <ol className="mt-4 list-decimal space-y-3 pl-5 text-sm leading-relaxed text-ivory">
+                {variant.steps.map((step) => (
+                  <li key={step}>{step}</li>
+                ))}
+              </ol>
+              {variant.image ? (
+                <Image
+                  src={variant.image.src}
+                  alt={variant.image.alt}
+                  width={variant.image.width}
+                  height={variant.image.height}
+                  sizes="(max-width: 640px) calc(100vw - 4rem), 36rem"
+                  className="mt-5 h-auto w-full border border-gold/30"
+                />
+              ) : null}
+            </li>
+          ))}
+        </ul>
+        <p
+          className={cn(
+            "mx-auto mt-4 max-w-xl px-5 py-5 text-center",
+            themeCardClass,
+          )}
+        >
+          <span className="block font-display text-2xl text-ivory italic">
+            {photoBooth.propsTitle}
+          </span>
+          <span className="mt-2 block text-sm leading-relaxed text-ivory">
+            {photoBooth.propsNote}
+          </span>
+        </p>
       </section>
 
       <section aria-labelledby="best-dressed-heading">
