@@ -3,6 +3,7 @@ import Link from "next/link";
 import { GamesUnlockRefresh } from "@/components/games-unlock-refresh";
 import { InvitationNav } from "@/components/invite-nav";
 import { InviteShell } from "@/components/invite-shell";
+import { PhotoBoothTabs } from "@/components/photo-booth-tabs";
 import {
   Crest,
   GarlandDivider,
@@ -32,6 +33,8 @@ export function PartyGamesPage({ unlocked }: { unlocked: boolean }) {
   return (
     <InviteShell
       compactHero
+      compactFooter
+      className="party-games-page"
       hero={
         <>
           <Link
@@ -48,7 +51,7 @@ export function PartyGamesPage({ unlocked }: { unlocked: boolean }) {
           <p className="mt-3 font-display text-xl text-ivory italic sm:text-2xl">
             {event.title}
           </p>
-          <GarlandDivider className="mt-4 h-8 w-56 sm:h-10 sm:w-72" />
+          <GarlandDivider className="mt-3 h-8 w-56 sm:h-10 sm:w-72" />
         </>
       }
       nav={<InvitationNav links={links} currentHref="/games" />}
@@ -74,7 +77,7 @@ function LockedGames() {
       <SectionHeading id="games-heading" icon="games" as="h1">
         Party Games
       </SectionHeading>
-      <div className="mx-auto mt-8 max-w-md">
+      <div className="mx-auto mt-5 max-w-md">
         <Image
           src="/theme/games-locked.webp"
           alt="A closed antique wooden chateau door decorated with evergreen garland, a burgundy ribbon, and candlelight in the snow"
@@ -85,11 +88,11 @@ function LockedGames() {
           className="h-auto w-full border border-gold/40 object-cover"
         />
       </div>
-      <p className="mx-auto mt-6 max-w-md border border-gold/70 bg-burgundy/70 px-5 py-6 text-center text-ivory">
+      <p className="mx-auto mt-5 max-w-md border border-gold/70 bg-burgundy/70 px-5 py-6 text-center text-[#fdf8ef]">
         <span className="block font-display text-2xl leading-snug italic sm:text-3xl">
           {GAMES_UNLOCK_LABEL}
         </span>
-        <span className="mt-3 block text-sm leading-relaxed text-ivory">
+        <span className="mt-3 block text-base leading-relaxed text-[#fdf8ef]">
           The party games will appear here then.
         </span>
       </p>
@@ -100,54 +103,58 @@ function LockedGames() {
 
 function UnlockedGames() {
   return (
-    <div className="mt-2 space-y-16">
+    <div className="mt-2 space-y-11">
       <section aria-labelledby="games-heading">
         <SectionHeading id="games-heading" icon="games" as="h1">
           Party Games
         </SectionHeading>
         {gamesNote.trim() ? (
-          <p className="mx-auto mt-3 max-w-md text-center text-sm leading-relaxed text-ivory-dim">
+          <p className="mx-auto mt-2 max-w-md text-center text-base leading-relaxed text-[#fdf8ef]">
             {gamesNote}
           </p>
         ) : null}
-        <ul className="mt-6 grid gap-4">
+        <ul className="mt-4 grid gap-4">
           {games.map((game) => (
             <li
               key={game.name}
               className={cn("p-5 text-left sm:p-6", themeCardClass)}
             >
-              <h2 className="font-display text-2xl leading-tight text-ivory italic sm:text-3xl">
+              <h2 className="font-display text-2xl leading-tight text-[#fdf8ef] italic sm:text-3xl">
                 {game.name}
               </h2>
-              <p className="mt-2 text-[0.68rem] tracking-[0.18em] text-gold uppercase">
-                {game.players}
+              <p className="mt-2 text-sm leading-relaxed text-gold">
+                {game.summary}
               </p>
               {game.when?.trim() ? (
                 <p className="mt-2 text-[0.68rem] tracking-[0.18em] text-gold uppercase">
                   {game.when.trim()}
                 </p>
               ) : null}
-              <ol className="mt-4 list-decimal space-y-3 pl-5 text-sm leading-relaxed text-ivory">
-                {game.steps.map((step) => (
-                  <li key={step}>{step}</li>
-                ))}
-                <li>
-                  <span className="tracking-wide text-gold uppercase">
-                    Elimination:{" "}
-                  </span>
-                  {game.elimination}
-                </li>
-              </ol>
-              {game.image ? (
-                <Image
-                  src={game.image.src}
-                  alt={game.image.alt}
-                  width={game.image.width}
-                  height={game.image.height}
-                  sizes="(max-width: 640px) calc(100vw - 4rem), 36rem"
-                  className="mt-5 h-auto w-full border border-gold/30"
-                />
-              ) : null}
+              <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-6">
+                <ol className="min-w-0 flex-1 list-decimal space-y-3 pl-5 text-base leading-relaxed text-[#fdf8ef]">
+                  {game.steps.map((step) => (
+                    <li key={step}>{step}</li>
+                  ))}
+                  <li className="text-[#f0c4b8]">
+                    <span className="tracking-wide uppercase">
+                      Elimination:{" "}
+                    </span>
+                    {game.elimination}
+                  </li>
+                </ol>
+                {game.image ? (
+                  <div className="mx-auto w-[min(100%,20rem)] shrink-0 sm:mx-0 sm:w-1/2 sm:max-w-[50%]">
+                    <Image
+                      src={game.image.src}
+                      alt={game.image.alt}
+                      width={game.image.width}
+                      height={game.image.height}
+                      sizes="(max-width: 640px) 20rem, 22rem"
+                      className="h-auto w-full border border-gold/30"
+                    />
+                  </div>
+                ) : null}
+              </div>
             </li>
           ))}
         </ul>
@@ -157,51 +164,26 @@ function UnlockedGames() {
         <SectionHeading id="photo-booth-heading" icon="gallery">
           {photoBooth.title}
         </SectionHeading>
-        <p className="mx-auto mt-3 max-w-xl text-center text-sm leading-relaxed text-ivory-dim">
+        <p className="mx-auto mt-2 max-w-xl text-center text-base leading-relaxed text-[#fdf8ef]">
           {photoBooth.intro}
         </p>
-        <ul className="mt-6 grid gap-4">
-          {photoBooth.variants.map((variant) => (
-            <li
-              key={variant.guideLabel}
-              className={cn("p-5 text-left sm:p-6", themeCardClass)}
-            >
-              <h3 className="font-display text-2xl leading-tight text-ivory italic">
-                {variant.guideLabel}
-              </h3>
-              <ol className="mt-4 list-decimal space-y-3 pl-5 text-sm leading-relaxed text-ivory">
-                {variant.steps.map((step) => (
-                  <li key={step}>{step}</li>
-                ))}
-              </ol>
-              {variant.image ? (
-                <Image
-                  src={variant.image.src}
-                  alt={variant.image.alt}
-                  width={variant.image.width}
-                  height={variant.image.height}
-                  sizes="(max-width: 640px) calc(100vw - 4rem), 36rem"
-                  className="mt-5 h-auto w-full border border-gold/30"
-                />
-              ) : null}
-            </li>
-          ))}
-        </ul>
+        <div className="mt-4">
+          <PhotoBoothTabs variants={photoBooth.variants} defaultIndex={0} />
+        </div>
         <p
           className={cn(
             "mx-auto mt-4 max-w-xl px-5 py-5 text-center",
             themeCardClass,
           )}
         >
-          <span className="block font-display text-2xl text-ivory italic">
+          <span className="block font-display text-2xl text-[#fdf8ef] italic">
             {photoBooth.propsTitle}
           </span>
-          <span className="mt-2 block text-sm leading-relaxed text-ivory">
+          <span className="mt-2 block text-base leading-relaxed text-[#fdf8ef]">
             {photoBooth.propsNote}
           </span>
         </p>
       </section>
-
     </div>
   );
 }

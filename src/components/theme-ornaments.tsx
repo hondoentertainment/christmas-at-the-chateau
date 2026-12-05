@@ -86,7 +86,7 @@ export function SectionHeading({
         src={sectionIcons[icon]}
         alt=""
         aria-hidden="true"
-        className="mx-auto mb-3 size-9 sm:size-10"
+        className="section-heading-icon mx-auto mb-3 size-9 sm:size-10"
       />
       <Tag
         id={id}

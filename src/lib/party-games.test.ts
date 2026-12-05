@@ -7,6 +7,7 @@ test("the candy cane games match the complete print packet signs", () => {
   const twirl = games[1];
   assert.equal(hang.name, "Candy Cane Hang Game");
   assert.equal(hang.players, "2 - 10 players");
+  assert.equal(hang.summary, "2–10 players · knock off other canes");
   assert.equal(
     hang.steps[0],
     "Each player hangs one candy cane on their hands or fingers(s) without gripping it, then puts their other hand behind their back. The hand with the candy cane needs to stay parallel to the floor.",
@@ -22,6 +23,7 @@ test("the candy cane games match the complete print packet signs", () => {
 
   assert.equal(twirl.name, "Candy Cane Twirl Game");
   assert.equal(twirl.players, "2 - 40 players");
+  assert.equal(twirl.summary, "2–40 players · keep your cane twirling");
   assert.equal(
     twirl.steps[0],
     "Each player hangs one candy cane on their finger or fingers without gripping it, then puts their other hand behind their back.",
@@ -68,4 +70,9 @@ test("the games tab does not include a best-dressed vote", async () => {
   assert.equal("bestDressed" in mod, false);
   const blob = JSON.stringify(mod);
   assert.doesNotMatch(blob, /best-?dress/i);
+});
+
+test("photo booth variants keep their packet labels for the tabs", () => {
+  assert.equal(photoBooth.variants[0].guideLabel, "Hold shutter");
+  assert.equal(photoBooth.variants[1].guideLabel, "Rear Func Set");
 });

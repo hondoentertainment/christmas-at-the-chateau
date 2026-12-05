@@ -18,17 +18,25 @@ export function InviteShell({
   children,
   footerExtra,
   compactHero = false,
+  compactFooter = false,
+  className,
 }: {
   hero: React.ReactNode;
   nav: React.ReactNode;
   children: React.ReactNode;
   footerExtra?: React.ReactNode;
   compactHero?: boolean;
+  /** Games page: hashtag, copy, optional extra, and share — no repeated lockup. */
+  compactFooter?: boolean;
+  className?: string;
 }) {
   return (
     <main
       id="content"
-      className="relative z-10 mx-auto w-full max-w-[920px] px-3 py-6 pb-24 sm:px-6 sm:py-12 sm:pb-12 lg:py-16"
+      className={cn(
+        "relative z-10 mx-auto w-full max-w-[920px] px-3 py-6 pb-24 sm:px-6 sm:py-12 sm:pb-12 lg:py-16",
+        className,
+      )}
     >
       <article className="invite-card relative border border-gold/70 bg-evergreen shadow-[0_30px_80px_rgba(0,0,0,0.45)]">
         <div className="relative m-1.5 border border-gold/35 sm:m-2.5">
@@ -45,22 +53,26 @@ export function InviteShell({
             <div className="relative z-10">
               {nav}
               {children}
-              <footer className="mt-12 text-center">
-                <GarlandDivider className="mx-auto mb-6 h-10 w-full max-w-lg sm:h-12" />
-                <Crest className="mx-auto h-16 w-16" />
-                <PresenterLockup
-                  className="mx-auto mt-4 w-full max-w-xs"
-                  imageClassName="max-h-12"
-                />
-                <p className="mt-4 font-display text-2xl text-ivory italic">
-                  {event.title}
-                </p>
-                <p className="mt-2 text-sm text-ivory-dim">{event.dateLabel}</p>
-                <p className="mt-1 text-sm text-ivory-dim">
-                  {event.addressLine}
-                </p>
+              <footer className={cn("text-center", compactFooter ? "mt-8" : "mt-12")}>
+                {compactFooter ? null : (
+                  <>
+                    <GarlandDivider className="mx-auto mb-6 h-10 w-full max-w-lg sm:h-12" />
+                    <Crest className="mx-auto h-16 w-16" />
+                    <PresenterLockup
+                      className="mx-auto mt-4 w-full max-w-xs"
+                      imageClassName="max-h-12"
+                    />
+                    <p className="mt-4 font-display text-2xl text-ivory italic">
+                      {event.title}
+                    </p>
+                    <p className="mt-2 text-sm text-ivory-dim">{event.dateLabel}</p>
+                    <p className="mt-1 text-sm text-ivory-dim">
+                      {event.addressLine}
+                    </p>
+                  </>
+                )}
                 {event.photoHashtag.trim() ? (
-                  <PhotoHashtag className="mt-6" compact />
+                  <PhotoHashtag className={compactFooter ? undefined : "mt-6"} compact />
                 ) : null}
                 {footerExtra}
                 <div className="mt-6 flex justify-center">

@@ -7,6 +7,8 @@
 export type PartyGame = {
   name: string;
   players: string;
+  /** Short line under the title, drawn only from packet facts. */
+  summary: string;
   steps: string[];
   elimination: string;
   image?: {
@@ -46,6 +48,7 @@ export const games: PartyGame[] = [
   {
     name: "Candy Cane Hang Game",
     players: "2 - 10 players",
+    summary: "2–10 players · knock off other canes",
     steps: [
       "Each player hangs one candy cane on their hands or fingers(s) without gripping it, then puts their other hand behind their back. The hand with the candy cane needs to stay parallel to the floor.",
       "When one players calls “go”, everyone moves around the taped-in game space and tries to tap or bump opponents candy canes to knock them off while keeping theirs on.",
@@ -62,6 +65,7 @@ export const games: PartyGame[] = [
   {
     name: "Candy Cane Twirl Game",
     players: "2 - 40 players",
+    summary: "2–40 players · keep your cane twirling",
     steps: [
       "Each player hangs one candy cane on their finger or fingers without gripping it, then puts their other hand behind their back.",
       "When one players calls “go”, everyone starts twirling their candy cane on their finger(s).",

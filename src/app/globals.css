@@ -261,6 +261,15 @@ article :is(p, li, dd) {
   background: #dcc48a;
 }
 
+/* Games page: tighten ornament / heading spacing by about a third. */
+.party-games-page .invite-heading::after {
+  margin-top: 0.56rem;
+}
+
+.party-games-page .section-heading-icon {
+  margin-bottom: 0.5rem;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .section-reveal {
