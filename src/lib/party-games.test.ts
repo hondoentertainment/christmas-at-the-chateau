@@ -62,3 +62,10 @@ test("photo booth directions match the complete print packet signs", () => {
   const names = games.map((game) => game.name).join(" ");
   assert.doesNotMatch(names, /Name That Christmas Tune|Holiday movie trivia|scavenger|Finish the carol/i);
 });
+
+test("the games tab does not include a best-dressed vote", async () => {
+  const mod = await import("../config/party-games.ts");
+  assert.equal("bestDressed" in mod, false);
+  const blob = JSON.stringify(mod);
+  assert.doesNotMatch(blob, /best-?dress/i);
+});

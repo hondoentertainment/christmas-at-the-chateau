@@ -11,7 +11,7 @@ import {
 
 export const metadata: Metadata = {
   title: `Party Games — ${event.title}`,
-  description: `Party games and the best-dressed vote. ${GAMES_UNLOCK_LABEL}.`,
+  description: `Party games. ${GAMES_UNLOCK_LABEL}.`,
 };
 
 /** Blocking/dynamic: the lock is decided on the server at request time. */

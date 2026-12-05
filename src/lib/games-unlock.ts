@@ -1,5 +1,5 @@
 /**
- * Party Games (and the best-dressed vote) unlock at the start of the party
+ * Party Games unlock at the start of the party
  * date in Pacific time: Saturday, December 5, 2026, 00:00 America/Los_Angeles,
  * which is 2026-12-05T08:00:00Z.
  *

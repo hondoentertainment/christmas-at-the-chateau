@@ -3,7 +3,7 @@ import test from "node:test";
 import { event } from "../config/event.ts";
 import { invitationNavLinks } from "./invitation-nav.ts";
 import { GAMES_UNLOCK_LABEL } from "./games-unlock.ts";
-import { bestDressed, games, gamesNote } from "../config/party-games.ts";
+import { games, gamesNote } from "../config/party-games.ts";
 import {
   INVITE_LINK_COMING_SOON,
   TIME_COMING_SOON,
@@ -124,8 +124,6 @@ test("the shipped config uses the Partiful invite", () => {
   );
   assert.ok(games.every((game) => !game.when));
   assert.ok(games.every((game) => !/best-?dress/i.test(game.name)));
-  assert.equal(bestDressed.title, "Best-dressed vote");
-  assert.match(bestDressed.description, /festive cocktail attire/i);
   assert.doesNotMatch(
     games
       .map((game) => `${game.name} ${game.steps.join(" ")} ${game.elimination}`)

@@ -39,11 +39,6 @@ export type PhotoBooth = {
   propsNote: string;
 };
 
-export type BestDressed = {
-  title: string;
-  description: string;
-};
-
 /** No packet intro line; kept optional so the page can omit it. */
 export const gamesNote = "";
 
@@ -120,8 +115,3 @@ export const photoBooth: PhotoBooth = {
   propsNote: "Please return props in the bin.",
 };
 
-export const bestDressed: BestDressed = {
-  title: "Best-dressed vote",
-  description:
-    "A show of hands for festive cocktail attire: suit jackets and dressy holiday wear, not tuxedos or full formalwear.",
-};

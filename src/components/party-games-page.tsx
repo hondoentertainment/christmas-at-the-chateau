@@ -10,7 +10,6 @@ import {
   themeCardClass,
 } from "@/components/theme-ornaments";
 import {
-  bestDressed,
   games,
   gamesNote,
   photoBooth,
@@ -91,7 +90,7 @@ function LockedGames() {
           {GAMES_UNLOCK_LABEL}
         </span>
         <span className="mt-3 block text-sm leading-relaxed text-ivory">
-          The party games and best-dressed vote will appear here then.
+          The party games will appear here then.
         </span>
       </p>
       <GamesUnlockRefresh />
@@ -203,22 +202,6 @@ function UnlockedGames() {
         </p>
       </section>
 
-      <section aria-labelledby="best-dressed-heading">
-        <h2
-          id="best-dressed-heading"
-          className="invite-heading text-center font-display text-4xl text-ivory italic sm:text-[2.75rem]"
-        >
-          {bestDressed.title}
-        </h2>
-        <p
-          className={cn(
-            "mx-auto mt-6 max-w-xl px-5 py-5 text-center text-sm leading-relaxed text-ivory",
-            themeCardClass,
-          )}
-        >
-          {bestDressed.description}
-        </p>
-      </section>
     </div>
   );
 }
