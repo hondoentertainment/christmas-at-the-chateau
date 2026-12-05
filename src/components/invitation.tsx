@@ -254,19 +254,34 @@ export function Invitation() {
       </p>
 
       {event.showGames ? (
-        <p className={cn("mx-auto mt-8 max-w-xl px-5 py-5 text-center", themeCardClass)}>
-          <Link
-            href="/games"
-            className="block rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-          >
-            <span className="block text-[0.68rem] tracking-[0.22em] text-gold uppercase">
-              Games
-            </span>
-            <span className="mt-2 block font-display text-xl leading-snug text-ivory italic sm:text-2xl">
-              {GAMES_UNLOCK_LABEL}
-            </span>
-          </Link>
-        </p>
+        <div className="mx-auto mt-8 grid max-w-xl gap-3">
+          <p className={cn("px-5 py-5 text-center", themeCardClass)}>
+            <Link
+              href="/games"
+              className="block rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            >
+              <span className="block text-[0.68rem] tracking-[0.22em] text-gold uppercase">
+                Games
+              </span>
+              <span className="mt-2 block font-display text-xl leading-snug text-ivory italic sm:text-2xl">
+                {GAMES_UNLOCK_LABEL}
+              </span>
+            </Link>
+          </p>
+          <p className={cn("px-5 py-5 text-center", themeCardClass)}>
+            <Link
+              href="/games#icebreakers"
+              className="block rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            >
+              <span className="block text-[0.68rem] tracking-[0.22em] text-gold uppercase">
+                Get to Know You
+              </span>
+              <span className="mt-2 block font-display text-xl leading-snug text-ivory italic sm:text-2xl">
+                15 holiday icebreakers
+              </span>
+            </Link>
+          </p>
+        </div>
       ) : null}
 
       <section aria-labelledby="gallery-heading" className={sectionClass}>

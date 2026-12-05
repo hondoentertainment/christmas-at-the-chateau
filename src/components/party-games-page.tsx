@@ -15,6 +15,11 @@ import {
   gamesNote,
   photoBooth,
 } from "@/config/party-games";
+import {
+  icebreakers,
+  icebreakersIntro,
+  icebreakersTitle,
+} from "@/config/icebreakers";
 import { event } from "@/config/event";
 import { PresenterLockup } from "@/components/presenter-lockup";
 import { GAMES_UNLOCK_LABEL } from "@/lib/games-unlock";
@@ -158,6 +163,41 @@ function UnlockedGames() {
             </li>
           ))}
         </ul>
+      </section>
+
+
+      <section
+        id="icebreakers"
+        aria-labelledby="icebreakers-heading"
+        className="scroll-mt-24"
+      >
+        <SectionHeading id="icebreakers-heading" icon="questions">
+          {icebreakersTitle}
+        </SectionHeading>
+        <p className="mx-auto mt-2 max-w-xl text-center text-base leading-relaxed text-[#fdf8ef]">
+          {icebreakersIntro}
+        </p>
+        <ol className="mt-4 grid list-none gap-3 p-0">
+          {icebreakers.map((question, index) => (
+            <li
+              key={question}
+              className={cn(
+                "flex items-start gap-4 p-5 text-left sm:p-6",
+                themeCardClass,
+              )}
+            >
+              <span
+                className="mt-0.5 w-8 shrink-0 font-display text-2xl leading-none text-gold italic"
+                aria-hidden="true"
+              >
+                {index + 1}
+              </span>
+              <p className="min-w-0 text-base leading-relaxed text-[#fdf8ef]">
+                {question}
+              </p>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section aria-labelledby="photo-booth-heading">
