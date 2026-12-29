@@ -65,7 +65,10 @@ export function InvitationNav({
                 key={item.href}
                 href={item.href}
                 aria-current={current ? "page" : undefined}
-                className="inline-flex min-h-10 shrink-0 items-center px-2 text-[0.62rem] tracking-[0.12em] whitespace-nowrap text-gold uppercase underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:min-h-11 sm:px-2.5 sm:text-[0.68rem]"
+                className={cn(
+                  item.shown && `${item.shown}-party`,
+                  "inline-flex min-h-10 shrink-0 items-center px-2 text-[0.62rem] tracking-[0.12em] whitespace-nowrap text-gold uppercase underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:min-h-11 sm:px-2.5 sm:text-[0.68rem]",
+                )}
               >
                 {short && short !== item.label ? (
                   <>

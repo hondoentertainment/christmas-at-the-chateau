@@ -13,7 +13,7 @@ export function StickyRsvp() {
     if (!href) return;
     const hero = document.getElementById("hero-rsvp");
     const footer = document.querySelector("footer");
-    if (!hero) return;
+    if (!hero || document.documentElement.dataset.party === "over") return;
 
     const mobile = window.matchMedia("(max-width: 639px)");
     const scroller = document.getElementById("page-scroll");

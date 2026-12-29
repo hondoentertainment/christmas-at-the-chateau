@@ -106,3 +106,40 @@ export function remainingUntil(targetMs: number, nowMs: number): Remaining {
     seconds: totalSeconds % 60,
   };
 }
+
+/** The day as guests read it, e.g. "Saturday, December 5, 2026". */
+export function longDate(day: Pick<ZonedClock, "year" | "month" | "day">): string {
+  return new Intl.DateTimeFormat("en-US", {
+    timeZone: "UTC",
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  }).format(Date.UTC(day.year, day.month - 1, day.day));
+}
+
+/** The start with its UTC offset, e.g. "2026-12-05T18:30:00-08:00". */
+export function isoStart(clock: ZonedClock): string {
+  const wall = Date.UTC(clock.year, clock.month - 1, clock.day, clock.hour, clock.minute);
+  const offset = Math.round((wall - zonedLocalToUtcMs(clock)) / 60_000);
+  const sign = offset < 0 ? "-" : "+";
+  const two = (value: number) => String(value).padStart(2, "0");
+  const size = Math.abs(offset);
+  return `${new Date(wall).toISOString().slice(0, 19)}${sign}${two(Math.floor(size / 60))}:${two(size % 60)}`;
+}
+
+/**
+ * When the invitation turns into a thank-you: 4 a.m. the morning after.
+ * No end time is printed anywhere, so this only has to be later than the party.
+ */
+export function partyOverMs(clock: ZonedClock): number {
+  const next = new Date(Date.UTC(clock.year, clock.month - 1, clock.day + 1));
+  return zonedLocalToUtcMs({
+    timeZone: clock.timeZone,
+    year: next.getUTCFullYear(),
+    month: next.getUTCMonth() + 1,
+    day: next.getUTCDate(),
+    hour: 4,
+    minute: 0,
+  });
+}

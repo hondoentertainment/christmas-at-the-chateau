@@ -1,6 +1,14 @@
 # Christmas at the chateau
 
-A one-page invitation for Christmas at the Chateau Holiday Party, on Saturday, December 5, 2026 at 6:30 p.m. PT at Greenlake Village in Seattle.
+A one-page invitation for Christmas at the Chateau Holiday Party in Seattle. The last one was on Saturday, December 5, 2026.
+
+From the morning after the party the page thanks guests by itself: the RSVP, countdown, address, directions and dress code go away, and the gallery, menu and games stay.
+
+## Plan the next one
+
+1. In [`src/config/event.ts`](src/config/event.ts), change `partyStart` and `time`. The page, countdown, calendar file, share picture and search results all follow. `npm test` fails if the two disagree.
+2. Paste the new `partifulUrl`, and check the garage rates and hours in `parkingSections`.
+3. Replace the two menu pictures in `public/menu/`, which have last year's date printed on them.
 
 ## Edit the details
 
@@ -20,12 +28,13 @@ Everything a guest can read lives in [`src/config/event.ts`](src/config/event.ts
 | `lookbook` | For him and For her groups | Each look’s title, one-line description, and swatches |
 | `lookbookDo` and `lookbookSkip` | The Do / Skip list | Keep it consistent with the dress code |
 | `adultsOnlyLabel` and `adultsOnlyNote` | The adults-only callout | Who the party is for |
-| `countdown.hour` and `countdown.minute` | `0` and `0` count down to the start of December 5 | Set a 24-hour clock time in Pacific time, such as `19` and `30` for 7:30 p.m. |
+| `partyStart` | The date, the start time and the time zone, on a 24-hour clock in Pacific time | `0` and `0` count down to the start of the day |
+| `afterHeading` and `afterNote` | Hidden until the morning after | The thank-you |
 | `addressLine` and `mapUrl` | The directions card | The street address and Google Maps link |
 | `entranceNote` | The Where block, Directions, calendar, and entrance/parking questions | Where guests enter |
 | `gallery` | Empty until photos are added | One entry per photo, with alt text |
 
-Leave `countdown.timeZone` as `America/Los_Angeles`. Do not add guest names.
+Leave `partyStart.timeZone` as `America/Los_Angeles`. Do not add guest names.
 
 ## Party Games
 
@@ -36,7 +45,7 @@ Games, icebreakers, and photo booth directions are on the [Party Games](/games) 
 
 Share tags need an absolute site URL. Set `NEXT_PUBLIC_SITE_URL` to the public `https://` origin, with no path, once a domain exists. If that variable is unset, the build uses `VERCEL_PROJECT_PRODUCTION_URL`, then `VERCEL_URL`. A production build does not fall back to localhost, and this project does not invent a domain.
 
-While `time` is empty, **Add to calendar** downloads an all-day event for Saturday, December 5, 2026. When you fill in `time`, also set `countdown.hour` and `countdown.minute`. The file then starts at that Pacific time and does not invent an end time.
+While `time` is empty, **Add to calendar** downloads an all-day event. When you fill in `time`, also set the hour and minute in `partyStart`. The file then starts at that Pacific time and does not invent an end time.
 
 ## Add photos
 
@@ -54,7 +63,7 @@ There are no photos yet. Do not drop in stock or generated images.
 }
 ```
 
-`alt` is required. `width` and `height` are the file’s pixel size. An empty list shows “Photos from the night will appear here after December 5.” The grid opens a lightbox with arrow keys, Escape, and swipe.
+`alt` is required. `width` and `height` are the file’s pixel size. An empty list shows “Photos from the night will appear here.” The grid opens a lightbox with arrow keys, Escape, and swipe.
 
 `partifulUrl` is used only when it is a full `http://` or `https://` URL. Any other value keeps the coming-soon line, so a half-written link never becomes a broken button.
 

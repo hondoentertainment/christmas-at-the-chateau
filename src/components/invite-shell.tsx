@@ -66,7 +66,7 @@ export function InviteShell({
                       {event.title}
                     </p>
                     <p className="mt-2 text-sm text-ivory-dim">{event.dateLabel}</p>
-                    <p className="mt-1 text-sm text-ivory-dim">
+                    <p className="before-party mt-1 text-sm text-ivory-dim">
                       {event.addressLine}
                     </p>
                   </>

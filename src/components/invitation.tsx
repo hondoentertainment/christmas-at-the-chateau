@@ -79,11 +79,26 @@ export function Invitation() {
         ) : null
       }
     >
-      <div className="mt-0">
+      <section
+        aria-labelledby="after-heading"
+        className="after-party mx-auto max-w-xl text-center"
+      >
+        <h2
+          id="after-heading"
+          className="font-display text-3xl text-ivory italic sm:text-4xl"
+        >
+          {event.afterHeading}
+        </h2>
+        <p className="mt-4 text-base leading-relaxed text-ivory">
+          {event.afterNote}
+        </p>
+      </section>
+
+      <div className="before-party">
         <Countdown />
       </div>
 
-      <section aria-labelledby="details-heading" className="mt-8">
+      <section aria-labelledby="details-heading" className="before-party mt-8">
         <h2 id="details-heading" className="sr-only">
           Details
         </h2>
@@ -146,7 +161,10 @@ export function Invitation() {
         </div>
       </section>
 
-      <section aria-labelledby="expect-heading" className={sectionClass}>
+      <section
+        aria-labelledby="expect-heading"
+        className={cn("before-party", sectionClass)}
+      >
         <SectionHeading id="expect-heading" icon="expect">
           What to expect
         </SectionHeading>
@@ -181,7 +199,7 @@ export function Invitation() {
 
       <section
         aria-labelledby="travel-heading"
-        className={cn(sectionClass, "pb-28 sm:pb-0")}
+        className={cn("before-party", sectionClass, "pb-28 sm:pb-0")}
       >
         <SectionHeading id="travel-heading" icon="directions">
           Directions
@@ -232,7 +250,7 @@ export function Invitation() {
         <section
           id="lookbook"
           aria-labelledby="lookbook-heading"
-          className={sectionClass}
+          className={cn("before-party", sectionClass)}
         >
           <SectionHeading id="lookbook-heading" icon="lookbook">
             Lookbook
@@ -246,7 +264,7 @@ export function Invitation() {
         </section>
       ) : null}
 
-      <p className="mx-auto mt-8 max-w-xl border border-gold/70 bg-burgundy/70 px-5 py-4 text-center text-ivory">
+      <p className="before-party mx-auto mt-8 max-w-xl border border-gold/70 bg-burgundy/70 px-5 py-4 text-center text-ivory">
         <span className="block text-[0.68rem] tracking-[0.22em] text-gold uppercase">
           {event.adultsOnlyLabel}
         </span>
@@ -302,7 +320,10 @@ export function Invitation() {
         </div>
       </section>
 
-      <section aria-labelledby="faq-heading" className={sectionClass}>
+      <section
+        aria-labelledby="faq-heading"
+        className={cn("before-party", sectionClass)}
+      >
         <SectionHeading id="faq-heading" icon="questions">
           Questions
         </SectionHeading>

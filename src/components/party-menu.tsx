@@ -103,7 +103,7 @@ export function PartyMenu({ credits }: { credits: Credit[] }) {
             </li>
           ))}
         </ul>
-        <p className="mt-4 font-display text-base text-ivory italic">
+        <p className="before-party mt-4 font-display text-base text-ivory italic">
           {menuNote}
         </p>
       </div>
