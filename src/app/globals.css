@@ -483,3 +483,9 @@ html[data-page-hidden] :is(.snowflake, .crest-flake, .twinkle) {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Set by party-state.tsx once the party has passed. */
+html:not([data-party="over"]) .after-party,
+html[data-party="over"] .before-party {
+  display: none !important;
+}

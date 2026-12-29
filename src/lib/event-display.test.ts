@@ -86,7 +86,7 @@ test("the shipped config uses the Partiful invite", () => {
   assert.equal(event.gallery.length, 0);
   assert.equal(
     event.galleryEmpty,
-    "Photos from the night will appear here after December 5",
+    "Photos from the night will appear here",
   );
   assert.equal(event.expectCards.length, 6);
   assert.deepEqual(
@@ -193,17 +193,24 @@ test("the mobile nav uses short labels and hides an empty gallery", () => {
     showGallery: event.gallery.length > 0,
   });
   assert.deepEqual(
-    links.map((link) => link.shortLabel ?? link.label),
+    links
+      .filter((link) => link.shown !== "after")
+      .map((link) => link.shortLabel ?? link.label),
     ["Expect", "Menu", "Directions", "Lookbook", "Games", "FAQ"],
   );
-  assert.equal(links.some((link) => /gallery/i.test(link.label)), false);
+  assert.deepEqual(
+    links
+      .filter((link) => link.shown !== "before")
+      .map((link) => link.shortLabel ?? link.label),
+    ["Menu", "Games", "Gallery"],
+  );
   const withPhotos = invitationNavLinks({
     showLookbook: true,
     showGames: true,
     showMenu: true,
     showGallery: true,
   });
-  assert.ok(withPhotos.some((link) => link.label === "Gallery"));
+  assert.ok(withPhotos.some((link) => link.label === "Gallery" && !link.shown));
 });
 
 test("the presenter line and photo hashtag ship in config", () => {

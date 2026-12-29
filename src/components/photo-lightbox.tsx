@@ -13,7 +13,6 @@ export type LightboxPhoto = {
 export function usePhotoLightbox(photos: LightboxPhoto[]) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const pointerStart = useRef<number | null>(null);
   const triggers = useRef<Array<HTMLButtonElement | null>>([]);
   const opener = useRef<number | null>(null);
 
@@ -58,7 +57,6 @@ export function usePhotoLightbox(photos: LightboxPhoto[]) {
     openIndex,
     photo,
     dialogRef,
-    pointerStart,
     triggers,
     closeDialog,
     show,
@@ -72,7 +70,6 @@ export function PhotoLightbox({
   openIndex,
   photo,
   dialogRef,
-  pointerStart,
   closeDialog,
   show,
   handleDialogClose,
@@ -81,11 +78,12 @@ export function PhotoLightbox({
   openIndex: number | null;
   photo: LightboxPhoto | null;
   dialogRef: React.RefObject<HTMLDialogElement | null>;
-  pointerStart: React.MutableRefObject<number | null>;
   closeDialog: () => void;
   show: (index: number) => void;
   handleDialogClose: () => void;
 }) {
+  const pointerStart = useRef<number | null>(null);
+
   return (
     <dialog
       ref={dialogRef}

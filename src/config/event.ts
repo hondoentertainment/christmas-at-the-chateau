@@ -9,8 +9,8 @@
  * - partifulUrl: shows "Invite link coming soon" and is not a link
  * - room: hidden until a room is known
  *
- * The countdown uses America/Los_Angeles. hour 0 and minute 0 mean the
- * start of December 5, until a start time is known. Then set hour and
+ * The date is set once, in `partyStart`. hour 0 and minute 0 mean the start
+ * of the day, until a start time is known. Then set hour and
  * minute on a 24-hour clock (19 and 30 is 7:30 in the evening).
  * Leave `time` empty for an all-day calendar file. When you set `time`,
  * also set hour and minute so the countdown and the calendar match.
@@ -18,6 +18,8 @@
  * Photos: put files in public/gallery/ and append to `gallery`.
  * { src: "/gallery/booth-1.jpg", alt: "Describe the photo", width: 1200, height: 1600 }
  */
+
+import { longDate } from "../lib/time.ts";
 
 export type GalleryPhoto = {
   src: string;
@@ -130,6 +132,9 @@ export type EventDetails = {
   /** Guest photo hashtag, including the leading #. */
   photoHashtag: string;
   photoShareLine: string;
+  /** What guests read from the morning after the party. */
+  afterHeading: string;
+  afterNote: string;
 };
 
 export const parkingSections: ParkingSection[] = [
@@ -155,19 +160,25 @@ export const parkingSections: ParkingSection[] = [
   },
 ];
 
+/**
+ * When the party is. This is the only place the date is written: the page, the
+ * countdown, the calendar file, the share picture and search engines all use it.
+ */
+const partyStart = {
+  timeZone: "America/Los_Angeles",
+  year: 2026,
+  month: 12,
+  day: 5,
+  hour: 18,
+  minute: 30,
+};
+
 export const event: EventDetails = {
   title: "Christmas at the Chateau Holiday Party",
   presenter: "Hondo Entertainment Presents",
-  dateLabel: "Saturday, December 5, 2026",
+  dateLabel: longDate(partyStart),
   time: "6:30 p.m. PT",
-  countdown: {
-    timeZone: "America/Los_Angeles",
-    year: 2026,
-    month: 12,
-    day: 5,
-    hour: 18,
-    minute: 30,
-  },
+  countdown: partyStart,
   countdownCaption: "Pacific time",
   locationName: "Greenlake Village",
   locationCity: "Seattle",
@@ -331,8 +342,11 @@ export const event: EventDetails = {
   ],
   showGames: true,
   gallery: [],
-  galleryEmpty: "Photos from the night will appear here after December 5",
+  galleryEmpty: "Photos from the night will appear here",
   galleryEmptyNote: "Photo booth shots will land here.",
   photoHashtag: "#christmasatchateau",
   photoShareLine: "Share your photos with #christmasatchateau",
+  afterHeading: "Thank you for coming",
+  afterNote:
+    "What a night at the chateau. Share your photos, look back at the menu, and watch this page for the next one.",
 };

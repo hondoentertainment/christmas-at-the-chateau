@@ -1,5 +1,6 @@
 import { event } from "@/config/event";
 import { partifulHref, presenterOrganization } from "@/lib/event-display";
+import { isoStart } from "@/lib/time";
 
 export function EventJsonLd() {
   const href = partifulHref(event.partifulUrl);
@@ -7,13 +8,13 @@ export function EventJsonLd() {
     "@context": "https://schema.org",
     "@type": "Event",
     name: event.title,
-    startDate: "2026-12-05T18:30:00-08:00",
+    startDate: isoStart(event.countdown),
     location: {
       "@type": "Place",
       name: event.locationName,
       address: {
         "@type": "PostalAddress",
-        streetAddress: "427 NE 72nd St",
+        streetAddress: event.addressLine.split(",")[0],
         addressLocality: "Seattle",
         addressRegion: "WA",
         postalCode: "98115",
@@ -35,7 +36,7 @@ export function EventJsonLd() {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
     />
   );
 }

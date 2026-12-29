@@ -27,8 +27,6 @@ export function Lookbook({
   );
   const lightbox = usePhotoLightbox(photos);
 
-  let nextIndex = 0;
-
   return (
     <div>
       <p className="mx-auto mt-3 max-w-xl text-center text-sm leading-relaxed text-ivory-dim">
@@ -39,15 +37,19 @@ export function Lookbook({
         <GuideList title="Skip" items={skips} />
       </div>
       <div className="mt-10 space-y-10">
-        {groups.map((group) => (
+        {groups.map((group, groupIndex) => (
           <div key={group.label}>
             <h3 className="text-center font-display text-3xl text-ivory italic">
               {group.label}
             </h3>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-              {group.looks.map((look) => {
-                const index = nextIndex;
-                nextIndex += 1;
+              {group.looks.map((look, lookIndex) => {
+                // Position in the flat `photos` list the lightbox steps through.
+                const index =
+                  groups
+                    .slice(0, groupIndex)
+                    .reduce((sum, earlier) => sum + earlier.looks.length, 0) +
+                  lookIndex;
                 return (
                   <li
                     key={look.title}

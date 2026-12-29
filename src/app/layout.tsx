@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Outfit } from "next/font/google";
 import { EventJsonLd } from "@/components/event-json-ld";
 import { MotionGuard } from "@/components/motion-guard";
+import { PartyState } from "@/components/party-state";
 import { event } from "@/config/event";
 import { siteDescription } from "@/lib/event-display";
 import "./globals.css";
@@ -74,9 +75,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${display.variable} ${sans.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
+        <PartyState />
         <a
           href="#content"
           className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:bg-burgundy focus:px-3 focus:py-2 focus:text-ivory"

@@ -42,14 +42,14 @@ export const menuNote =
 export const menuPrints: MenuPrint[] = [
   {
     src: "/menu/party-menu.webp",
-    alt: "Holiday party menu for Christmas at the Chateau, Saturday, December 5, 2026",
+    alt: "Holiday party menu for Christmas at the Chateau",
     label: "Holiday party menu",
     width: 816,
     height: 1056,
   },
   {
     src: "/menu/dessert-menu.webp",
-    alt: "Holiday dessert menu for Christmas at the Chateau, Saturday, December 5, 2026",
+    alt: "Holiday dessert menu for Christmas at the Chateau",
     label: "Holiday dessert menu",
     width: 816,
     height: 1056,

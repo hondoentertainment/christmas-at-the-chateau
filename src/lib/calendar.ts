@@ -30,7 +30,7 @@ function formatUtc(ms: number): string {
   );
 }
 
-/** All-day on December 5 until `time` is filled in. No end time is invented. */
+/** All-day until `time` is filled in. No end time is invented. */
 export function buildIcs(details: EventDetails): string {
   const { year, month, day, hour, minute, timeZone } = details.countdown;
   const date = `${year}${pad(month)}${pad(day)}`;
