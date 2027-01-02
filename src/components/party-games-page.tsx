@@ -1,11 +1,8 @@
 import Image from "next/image";
-import Link from "next/link";
-import { InvitationNav } from "@/components/invite-nav";
-import { InviteShell } from "@/components/invite-shell";
+import { BoothLink } from "@/components/booth-link";
 import { PhotoBoothTabs } from "@/components/photo-booth-tabs";
+import { TabPage } from "@/components/tab-page";
 import {
-  Crest,
-  GarlandDivider,
   SectionHeading,
   themeCardClass,
 } from "@/components/theme-ornaments";
@@ -19,58 +16,13 @@ import {
   icebreakersIntro,
   icebreakersTitle,
 } from "@/config/icebreakers";
-import { event } from "@/config/event";
-import { PresenterLockup } from "@/components/presenter-lockup";
-import { invitationNavLinks } from "@/lib/invitation-nav";
 import { cn } from "@/lib/utils";
 
 export function PartyGamesPage() {
-  const links = invitationNavLinks({
-    showLookbook: event.showLookbook,
-    showGames: event.showGames,
-    showMenu: event.showMenu,
-    showGallery: event.gallery.length > 0,
-    homePrefix: "/",
-  });
-
   return (
-    <InviteShell
-      compactHero
-      compactFooter
-      className="party-games-page"
-      hero={
-        <>
-          <Link
-            href="/"
-            className="rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-            aria-label="Back to the invitation"
-          >
-            <Crest className="h-16 w-16 sm:h-20 sm:w-20" />
-          </Link>
-          <PresenterLockup
-            className="mt-4 w-full max-w-sm"
-            imageClassName="max-h-12 sm:max-h-14"
-          />
-          <p className="mt-3 font-display text-xl text-ivory italic sm:text-2xl">
-            {event.title}
-          </p>
-          <GarlandDivider className="mt-3 h-8 w-56 sm:h-10 sm:w-72" />
-        </>
-      }
-      nav={<InvitationNav links={links} currentHref="/games" />}
-      footerExtra={
-        <p className="mt-6">
-          <Link
-            href="/"
-            className="text-sm tracking-wide text-gold uppercase underline-offset-4 hover:underline"
-          >
-            Back to the invitation
-          </Link>
-        </p>
-      }
-    >
+    <TabPage href="/games" className="party-games-page">
       <UnlockedGames />
-    </InviteShell>
+    </TabPage>
   );
 }
 
@@ -175,6 +127,7 @@ function UnlockedGames() {
         <p className="mx-auto mt-2 max-w-xl text-center text-base leading-relaxed text-[#fdf8ef]">
           {photoBooth.intro}
         </p>
+        <BoothLink />
         <div className="mt-4">
           <PhotoBoothTabs variants={photoBooth.variants} defaultIndex={0} />
         </div>

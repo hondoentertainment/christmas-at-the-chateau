@@ -29,6 +29,7 @@ export function invitationNavLinks(options: {
     ...(options.showGames
       ? [{ href: "/games", label: "Party Games", shortLabel: "Games" }]
       : []),
+    { href: "/booth", label: "Photo Booth", shortLabel: "Booth" },
     {
       href: hash("gallery-heading"),
       label: "Gallery",

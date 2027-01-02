@@ -196,13 +196,13 @@ test("the mobile nav uses short labels and hides an empty gallery", () => {
     links
       .filter((link) => link.shown !== "after")
       .map((link) => link.shortLabel ?? link.label),
-    ["Expect", "Menu", "Directions", "Lookbook", "Games", "FAQ"],
+    ["Expect", "Menu", "Directions", "Lookbook", "Games", "Booth", "FAQ"],
   );
   assert.deepEqual(
     links
       .filter((link) => link.shown !== "before")
       .map((link) => link.shortLabel ?? link.label),
-    ["Menu", "Games", "Gallery"],
+    ["Menu", "Games", "Booth", "Gallery"],
   );
   const withPhotos = invitationNavLinks({
     showLookbook: true,
