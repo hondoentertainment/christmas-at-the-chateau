@@ -40,6 +40,9 @@ Leave `partyStart.timeZone` as `America/Los_Angeles`. Do not add guest names.
 
 Games, icebreakers, and photo booth directions are on the [Party Games](/games) tab, not the home page. The lookbook stays on the invitation. The game list is in [`src/config/party-games.ts`](src/config/party-games.ts). Icebreakers are in [`src/config/icebreakers.ts`](src/config/icebreakers.ts).
 
+## Photo Booth
+
+`/booth` takes three photos with a countdown, or frames photos a guest already has, as a strip or a postcard with the crest, title, date and hashtag from `event.ts`. Everything happens on the guest's phone; nothing is uploaded. The words on the page are in [`src/config/photo-booth.ts`](src/config/photo-booth.ts).
 
 ## Site URL
 

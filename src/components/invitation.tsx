@@ -1,3 +1,4 @@
+import { BoothLink } from "@/components/booth-link";
 import { Countdown } from "@/components/countdown";
 import { ExpectCards } from "@/components/expect-cards";
 import { Gallery } from "@/components/gallery";
@@ -18,6 +19,7 @@ import {
 } from "@/components/theme-ornaments";
 import { Button } from "@/components/ui/button";
 import { event } from "@/config/event";
+import { booth } from "@/config/photo-booth";
 import { displayTime, faqItems } from "@/lib/event-display";
 import { invitationNavLinks } from "@/lib/invitation-nav";
 import { cn } from "@/lib/utils";
@@ -318,6 +320,8 @@ export function Invitation() {
             emptyNote={event.galleryEmptyNote}
           />
         </div>
+        <p className="after-party mt-6 text-center text-base text-ivory">{booth.inviteAfter}</p>
+        <BoothLink />
       </section>
 
       <section
